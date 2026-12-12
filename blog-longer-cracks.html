@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Why Do Longer Cracks Break Things at Lower Stress? | Vivek Vishwakarma</title>
+<meta name="description" content="A three-layer explanation of crack-tip stress concentration, the energy balance and the stress intensity factor K." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{--navy:#0f172a;--slate:#1e293b;--slate-light:#334155;--accent:#b45309;--accent-light:#d97706;--paper:#f8fafc;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background-color:#f4f6f8;color:var(--slate);}
+  .font-serif-heading{font-family:'Merriweather',serif;}
+  .hero-bg{background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#334155 100%);}
+  .nav-link{position:relative;}
+  .nav-link::after{content:'';position:absolute;left:0;bottom:-4px;width:0%;height:2px;background-color:var(--accent-light);transition:width .3s ease;}
+  .nav-link:hover::after{width:100%;}
+  .fade-in-section{opacity:0;transform:translateY(24px);transition:opacity .7s ease-out,transform .7s ease-out;}
+  .fade-in-section.is-visible{opacity:1;transform:translateY(0);}
+  ::-webkit-scrollbar{width:8px;}::-webkit-scrollbar-track{background:#e2e8f0;}::-webkit-scrollbar-thumb{background:var(--slate-light);border-radius:4px;}
+  figure svg{max-width:100%;height:auto;display:block;margin:0 auto;}
+</style>
+</head>
+<body class="antialiased">
+<nav class="fixed top-0 w-full z-50 bg-[#0f172a]/95 backdrop-blur-sm shadow-lg">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="text-white font-serif-heading text-lg font-bold tracking-wide">Home<span class="text-amber-500">.</span></a>
+    <div class="hidden md:flex space-x-8 text-slate-200 text-sm font-medium uppercase tracking-wider">
+      <a href="index.html#about" class="nav-link hover:text-amber-400">About</a>
+      <a href="index.html#experience" class="nav-link hover:text-amber-400">Experience</a>
+      <a href="index.html#publications" class="nav-link hover:text-amber-400">Publications</a>
+      <a href="research-methods.html" class="nav-link text-amber-400 hover:text-amber-300 transition-colors font-semibold">My Research Method</a>
+      <a href="blog.html" class="nav-link text-amber-400 hover:text-amber-300 transition-colors font-semibold">Mini Blog</a>
+      <a href="index.html#contact" class="nav-link hover:text-amber-400">Contact</a>
+    </div>
+    <button id="menu-btn" class="md:hidden text-white text-2xl focus:outline-none" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-[#0f172a] px-6 pb-4 flex flex-col space-y-3 text-slate-200 text-sm uppercase tracking-wider">
+    <a href="index.html#about" class="hover:text-amber-400">About</a>
+    <a href="index.html#experience" class="hover:text-amber-400">Experience</a>
+    <a href="index.html#publications" class="hover:text-amber-400">Publications</a>
+    <a href="research-methods.html" class="hover:text-amber-400">My Research Method</a>
+    <a href="blog.html" class="hover:text-amber-400">Mini Blog</a>
+    <a href="index.html#contact" class="hover:text-amber-400">Contact</a>
+  </div>
+</nav>
+<header class="hero-bg pt-32 pb-16 px-6 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle,#64748b 1px,transparent 1px);background-size:24px 24px;"></div>
+  <div class="max-w-3xl mx-auto relative z-10 text-white">
+    <a href="blog.html" class="text-amber-400 text-sm font-semibold hover:text-amber-300"><i class="fa-solid fa-arrow-left mr-2"></i>All posts</a>
+    <p class="text-amber-500 font-semibold uppercase tracking-widest text-sm mt-5 mb-3">Mini Blog · Fracture Mechanics</p>
+    <h1 class="font-serif-heading text-3xl md:text-5xl font-bold leading-tight mb-5">Why Do Longer Cracks Break Things at Lower Stress?</h1>
+    <p class="text-slate-300 text-lg leading-relaxed mb-5">A three-layer picture: how a crack crowds stress, why energy decides when it grows, and how K ties the two together.</p>
+    <p class="text-slate-400 text-sm"><i class="fa-regular fa-calendar mr-2"></i>12 December 2026 &nbsp;·&nbsp; <i class="fa-regular fa-clock mr-2"></i>6 min read &nbsp;·&nbsp; Vivek Vishwakarma</p>
+  </div>
+</header>
+<main class="fade-in-section py-16 px-6">
+<article class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm px-6 md:px-12 py-10">
+<p class="text-slate-700 text-lg leading-8 mb-5">Most short explanations say that stress concentrates at a crack tip and stop there. That is only one of three layers. To see why a longer crack fails at a lower load, it helps to build the picture from the ground up: local stress, then energy, then the quantity that connects them.</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-4 mb-4"><span class="text-amber-600">1.</span> A crack crowds the load</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">A crack is a free surface, so it cannot carry load across itself. The load that would have passed through that region has to flow around it and crowds near the tip, much like traffic squeezing around a road closure.</p>
+<figure class="my-8 bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><div id="fig-flow"></div>
+<figcaption class="text-sm text-slate-500 mt-3 text-center">Figure 1. Load lines under vertical loading flow around a crack and bunch up at its tips. Crowded lines mean high local stress.</figcaption></figure>
+<p class="text-slate-700 text-lg leading-8 mb-5">Inglis solved this for an elliptical hole of half-length <em>a</em> and tip radius <em>&rho;</em>. The peak stress at the tip is</p>
+<div class="my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 font-serif-heading text-xl md:text-2xl text-slate-900">&sigma;<sub>max</sub> = &sigma; ( 1 + 2&radic;(a / &rho;) )</div>
+<p class="text-slate-700 text-lg leading-8 mb-5">At the same applied stress and tip sharpness, a longer crack gives a higher peak stress, because it blocks a wider band of the load path. As &rho; shrinks to atomic scale, &sigma;<sub>max</sub> becomes enormous, so a stress-only criterion stops being useful. That pushes us to an energy view.</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">2.</span> The energy balance</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">Take a plate under stress &sigma; and let a crack of half-length <em>a</em> form. Two things happen. The material near the crack faces unloads and releases elastic strain energy, which scales with the unloaded area, so it grows as <em>a</em><sup>2</sup>. Creating two new surfaces costs energy in proportion to crack length, so it grows only as <em>a</em>.</p>
+<div class="my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 font-serif-heading text-xl md:text-2xl text-slate-900">U(a) = &minus; &pi;&sigma;<sup>2</sup>a<sup>2</sup> / E &nbsp;+&nbsp; 4a&gamma;<sub>s</sub></div>
+<figure class="my-8 bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><div id="fig-energy"></div>
+<figcaption class="text-sm text-slate-500 mt-3 text-center">Figure 2. Net energy rises at first (surface cost dominates), peaks at the critical size a_c, then falls (release term dominates).</figcaption></figure>
+<p class="text-slate-700 text-lg leading-8 mb-5">For tiny cracks the linear surface term wins, so growth would raise the system energy and the crack stays put. Past the peak, growth lowers the energy and becomes spontaneous. Setting dU/da = 0 gives the critical size and the critical stress:</p>
+<div class="my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 font-serif-heading text-xl md:text-2xl text-slate-900">a<sub>c</sub> = 2&gamma;<sub>s</sub>E / (&pi;&sigma;<sup>2</sup>) &nbsp;&nbsp;&rArr;&nbsp;&nbsp; &sigma;<sub>c</sub> = &radic;( 2E&gamma;<sub>s</sub> / (&pi;a) )</div>
+<p class="text-slate-700 text-lg leading-8 mb-5">So a longer crack needs less stress: the <em>a</em><sup>2</sup> term grows faster than the linear one, and the crack is already past the peak at a lower stress.</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">3.</span> Energy rate and K</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">Instead of total energy, ask about the rate. The energy available to drive the crack forward per unit new area is G. The resistance per unit area is R, which equals 2&gamma;<sub>s</sub> for ideal brittle solids. Fracture occurs when G = R. Irwin showed the same quantity can be written through the stress intensity factor K.</p>
+<div class="grid md:grid-cols-2 gap-4 my-6">
+  <div class="rounded-xl p-5 text-white" style="background:#0f766e"><p class="text-xs uppercase tracking-widest opacity-80 mb-2">Energy view</p><p class="font-serif-heading text-xl">G = &pi;&sigma;<sup>2</sup>a / E</p></div>
+  <div class="rounded-xl p-5 text-white" style="background:#b45309"><p class="text-xs uppercase tracking-widest opacity-80 mb-2">Stress-field view</p><p class="font-serif-heading text-xl">K = Y&sigma;&radic;(&pi;a)</p></div>
+</div>
+<div class="my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 font-serif-heading text-xl md:text-2xl text-slate-900">G = K<sup>2</sup> / E &nbsp;&nbsp;(plane stress)</div>
+<p class="text-slate-700 text-lg leading-8 mb-5">K and G carry the same information, one as an energy rate and the other as the amplitude of the stress field at the tip.</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4">A worked example</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">Take steel with an illustrative fracture toughness K<sub>c</sub> = 50 MPa&radic;m and Y = 1, so &sigma;<sub>c</sub> = K<sub>c</sub> / &radic;(&pi;a). A 1 mm flaw fails at roughly 892 MPa. A 4 mm flaw fails at roughly 446 MPa.</p>
+<figure class="my-8 bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><div id="fig-example"></div>
+<figcaption class="text-sm text-slate-500 mt-3 text-center">Figure 3. Failure stress versus crack length for K_c = 50 MPa√m (illustrative). A fourfold longer crack halves the strength.</figcaption></figure>
+<p class="text-slate-700 text-lg leading-8 mb-5">A fourfold longer crack halves the strength, so a 4 mm flaw can fail a member well below yield, which is the case design codes try to prevent.</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4">Three common misconceptions</h3>
+<div class="space-y-4 mb-8">
+  <div class="border-l-4 border-red-500 bg-slate-50 rounded-r-xl p-5"><p class="font-bold text-slate-900 mb-1">"A longer crack has a higher tip stress, so that's the answer."</p><p class="text-slate-600 text-sm leading-relaxed">That is only the stress picture. The energy picture explains why the resistance does not scale up the same way.</p></div>
+  <div class="border-l-4 border-amber-500 bg-slate-50 rounded-r-xl p-5"><p class="font-bold text-slate-900 mb-1">"Material gets weaker as cracks grow."</p><p class="text-slate-600 text-sm leading-relaxed">Its resistance (K<sub>c</sub> or R) is unchanged. What rises with crack length is the driving force.</p></div>
+  <div class="border-l-4 border-teal-500 bg-slate-50 rounded-r-xl p-5"><p class="font-bold text-slate-900 mb-1">"The same law holds for all materials."</p><p class="text-slate-600 text-sm leading-relaxed">It holds if R is constant. In ductile metals and concrete, R rises with crack extension, so growth can be stable at first. That is the R-curve idea.</p></div>
+</div>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4">Check your understanding</h3>
+<ol class="list-decimal pl-6 space-y-2 text-slate-700 text-lg leading-8 mb-8">
+  <li>In the energy plot, why does the surface term dominate for very small cracks?</li>
+  <li>If you double E at fixed &gamma; and &sigma;, what happens to a<sub>c</sub>?</li>
+  <li>Why do K and G contain the same information?</li>
+</ol>
+<p class="text-slate-700 text-lg leading-8 mb-5">Next in this series: constant-load versus displacement-control stability, and R-curves.</p>
+<div class="border-t border-slate-200 pt-6 mt-10 flex flex-wrap justify-between gap-4 text-sm">
+  <a href="blog.html" class="text-amber-700 font-semibold hover:text-amber-800"><i class="fa-solid fa-arrow-left mr-2"></i>All posts</a>
+  <a href="research-methods.html" class="text-amber-700 font-semibold hover:text-amber-800">My research method<i class="fa-solid fa-arrow-right ml-2"></i></a>
+</div>
+</article>
+</main>
+<footer class="bg-[#0f172a] text-slate-500 text-center py-6 text-xs"><p>&copy; <span id="year"></span> Vivek Vishwakarma. Built with Tailwind CSS. Hosted on GitHub Pages.</p></footer>
+<script>
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const mb=document.getElementById('menu-btn'),mm=document.getElementById('mobile-menu');
+  mb.addEventListener('click',()=>mm.classList.toggle('hidden'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('is-visible')}),{threshold:.05});
+  document.querySelectorAll('.fade-in-section').forEach(el=>io.observe(el));
+</script>
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;p.appendChild(e);return e}
+function csqrt(a,b){const r=Math.hypot(a,b),m=Math.sqrt((r+a)/2),n=Math.sqrt((r-a)/2);return[m,b<0?-n:n]}
+function path(pts){return pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join("")}
+const F1=document.getElementById("fig-flow");
+if(F1){const s=el(F1,"svg",{viewBox:"0 0 700 420",width:"100%"});const X=x=>350+x*105,Y=y=>210-y*105;const d=el(s,"defs",{});const cp=el(d,"clipPath",{id:"cl"});el(cp,"rect",{x:0,y:55,width:700,height:310});
+ for(let k=1;k<=14;k++){const c=k*0.22;for(const sg of[1,-1]){const pts=[];for(let i=-80;i<=80;i++){const t=i*0.05,[x,y]=csqrt(c*c-t*t+1,2*c*t);pts.push([X(sg*x),Y(y)])}el(s,"path",{d:path(pts),fill:"none",stroke:"#0f172a","stroke-width":1.2,"clip-path":"url(#cl)"})}}
+  el(s,"line",{x1:X(-1),y1:Y(0),x2:X(1),y2:Y(0),stroke:"#dc2626","stroke-width":7,"stroke-linecap":"round"});
+ for(let i=-3;i<=3;i++){const x=X(i*0.85);for(const[y0,y1]of[[8,48],[412,372]]){el(s,"line",{x1:x,x2:x,y1:y0,y2:y1,stroke:"#b45309","stroke-width":2.5});el(s,"path",{d:`M${x-6} ${y1+(y0<y1?-9:9)}L${x} ${y1}L${x+6} ${y1+(y0<y1?-9:9)}`,fill:"none",stroke:"#b45309","stroke-width":2.5})}}
+ el(s,"line",{x1:X(1.05),y1:Y(.1),x2:X(1.7),y2:Y(.6),stroke:"#dc2626","stroke-width":2});
+ el(s,"text",{x:X(1.7),y:Y(.7),fill:"#dc2626","font-size":15,"font-weight":700},"Concentration at crack tip");}
+const F2=document.getElementById("fig-energy");
+if(F2){const s=el(F2,"svg",{viewBox:"0 0 700 420",width:"100%"});const X=a=>60+a*160,Y=u=>200-u*10;
+ const cur=f=>{const p=[];for(let i=0;i<=100;i++){const a=i*0.04;p.push([X(a),Y(f(a))])}return path(p)};
+ el(s,"line",{x1:60,y1:Y(0),x2:680,y2:Y(0),stroke:"#999"});el(s,"line",{x1:60,y1:20,x2:60,y2:400,stroke:"#999"});
+ el(s,"path",{d:cur(a=>-a*a),fill:"none",stroke:"#0d9488","stroke-width":3});
+ el(s,"path",{d:cur(a=>3.6*a),fill:"none",stroke:"#b45309","stroke-width":3});
+ el(s,"path",{d:cur(a=>-a*a+3.6*a),fill:"none",stroke:"#0f172a","stroke-width":4.5});
+ el(s,"line",{x1:X(1.8),y1:30,x2:X(1.8),y2:400,stroke:"#dc2626","stroke-dasharray":"6 5"});el(s,"circle",{cx:X(1.8),cy:Y(3.24),r:7,fill:"#dc2626"});
+ el(s,"text",{x:X(1.8)+12,y:Y(3.24)-8,fill:"#dc2626","font-size":15,"font-weight":700},"critical size a_c");
+ el(s,"text",{x:380,y:410,"font-size":13,fill:"#444","text-anchor":"middle"},"crack length a");
+ [["#0d9488","Energy released (grows as a²)"],["#b45309","Surface energy cost (grows as a)"],["#0f172a","Net energy U(a)"]].forEach((l,i)=>{el(s,"line",{x1:80,x2:110,y1:300+i*24,y2:300+i*24,stroke:l[0],"stroke-width":4});el(s,"text",{x:118,y:305+i*24,"font-size":13,fill:"#333"},l[1])});}
+const F3=document.getElementById("fig-example");
+if(F3){const s=el(F3,"svg",{viewBox:"0 0 700 420",width:"100%"});const X=a=>70+a*100,Y=v=>380-v*0.25,sc=a=>50/Math.sqrt(Math.PI*a*1e-3);
+ el(s,"line",{x1:70,y1:380,x2:680,y2:380,stroke:"#999"});el(s,"line",{x1:70,y1:20,x2:70,y2:380,stroke:"#999"});
+ const p=[];for(let i=0;i<=100;i++){const a=0.5+i*0.055;p.push([X(a),Y(sc(a))])}el(s,"path",{d:path(p),fill:"none",stroke:"#0f172a","stroke-width":4});
+ [[1,"#0d9488"],[4,"#dc2626"]].forEach(([a,c])=>{const v=sc(a);el(s,"circle",{cx:X(a),cy:Y(v),r:8,fill:c});el(s,"text",{x:X(a)+16,y:Y(v)-14,fill:c,"font-size":15,"font-weight":700},`a = ${a} mm, σc ≈ ${Math.round(v)} MPa`)});
+ el(s,"text",{x:380,y:412,"font-size":13,fill:"#444","text-anchor":"middle"},"crack length a (mm)");
+ el(s,"text",{x:18,y:200,"font-size":13,fill:"#444",transform:"rotate(-90 18 200)","text-anchor":"middle"},"failure stress σc (MPa)");}
+})();
+</script>
+</body>
+</html>
