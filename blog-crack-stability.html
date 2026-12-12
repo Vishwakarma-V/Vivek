@@ -6,6 +6,7 @@
 <title>Why Is Crack Growth Unstable Under Constant Load but Stable Under Displacement Control? | Vivek Vishwakarma</title>
 <meta name="description" content="Why dead-weight loading makes cracks run away while fixed grips let them arrest, and why testing machines and R-curves change the answer." />
 <script src="https://cdn.tailwindcss.com"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -22,6 +23,8 @@
   .fade-in-section.is-visible{opacity:1;transform:translateY(0);}
   ::-webkit-scrollbar{width:8px;}::-webkit-scrollbar-track{background:#e2e8f0;}::-webkit-scrollbar-thumb{background:var(--slate-light);border-radius:4px;}
   figure svg{max-width:100%;height:auto;display:block;margin:0 auto;}
+  .eq{overflow-x:auto;}
+  mjx-container svg{display:inline-block;}
 </style>
 </head>
 <body class="antialiased">
@@ -51,7 +54,7 @@
   <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle,#64748b 1px,transparent 1px);background-size:24px 24px;"></div>
   <div class="max-w-3xl mx-auto relative z-10 text-white">
     <a href="blog.html" class="text-amber-400 text-sm font-semibold hover:text-amber-300"><i class="fa-solid fa-arrow-left mr-2"></i>All posts</a>
-    <p class="text-amber-500 font-semibold uppercase tracking-widest text-sm mt-5 mb-3">Mini Blog · Fracture Mechanics TESTING · Part 2</p>
+    <p class="text-amber-500 font-semibold uppercase tracking-widest text-sm mt-5 mb-3">Mini Blog · Fracture Mechanics · Part 2</p>
     <h1 class="font-serif-heading text-3xl md:text-5xl font-bold leading-tight mb-5">Why Is Crack Growth Unstable Under Constant Load, but Stable Under Fixed Grips?</h1>
     <p class="text-slate-300 text-lg leading-relaxed mb-5">Same crack, same material, opposite fates. The difference is what the loading system does while the crack grows.</p>
     <p class="text-slate-400 text-sm"><i class="fa-regular fa-calendar mr-2"></i>12 December 2026 &nbsp;·&nbsp; <i class="fa-regular fa-clock mr-2"></i>7 min read &nbsp;·&nbsp; Vivek Vishwakarma</p>
@@ -59,31 +62,31 @@
 </header>
 <main class="fade-in-section py-16 px-6">
 <article class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm px-6 md:px-12 py-10">
-<p class="text-slate-700 text-lg leading-8 mb-5">In <a href="blog-longer-cracks.html" class="text-amber-700 font-semibold hover:text-amber-800">Part 1</a> we saw that a crack grows when the energy available to it, G, reaches the material's resistance, R. But reaching that point is only half the story. Once the crack starts moving, does it run away, or does it stop? The answer is not in the material alone. It depends on whether G rises or falls as the crack gets longer, and that is decided by the loading system.</p>
+<p class="text-slate-700 text-lg leading-8 mb-5">In <a href="blog-longer-cracks.html" class="text-amber-700 font-semibold hover:text-amber-800">Part 1</a> we saw that a crack grows when the energy available to it, \(G\), reaches the material's resistance, \(R\). But reaching that point is only half the story. Once the crack starts moving, does it run away, or does it stop? The answer is not in the material alone. It depends on whether \(G\) rises or falls as the crack gets longer, and that is decided by the loading system.</p>
 
 <h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-4 mb-4"><span class="text-amber-600">1.</span> What G really is</h3>
-<p class="text-slate-700 text-lg leading-8 mb-5">G is the energy released per unit crack extension. For a body with compliance C = &Delta;/P (displacement per unit load), a standard result is</p>
-<div class="my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 font-serif-heading text-xl md:text-2xl text-slate-900">G = ( P<sup>2</sup> / 2B ) &middot; dC/da</div>
-<p class="text-slate-700 text-lg leading-8 mb-5">where B is the thickness. A longer crack makes the body more flexible, so C increases with <em>a</em>, and dC/da measures how fast the body softens as the crack grows. For most geometries that softening itself speeds up with crack length. In a double cantilever beam, for example, C grows as <em>a</em><sup>3</sup>, so dC/da grows as <em>a</em><sup>2</sup>.</p>
+<p class="text-slate-700 text-lg leading-8 mb-5">\(G\) is the energy released per unit crack extension. For a body with compliance \(C = \Delta/P\) (displacement per unit load), a standard result is</p>
+<div class="eq my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 text-slate-900 text-lg">\[ G = \frac{P^{2}}{2B}\,\frac{dC}{da} \]</div>
+<p class="text-slate-700 text-lg leading-8 mb-5">where \(B\) is the thickness. A longer crack makes the body more flexible, so \(C\) increases with \(a\), and \(dC/da\) measures how fast the body softens as the crack grows. For most geometries that softening itself speeds up with crack length. In a double cantilever beam, for example, \(C\) grows as \(a^3\), so \(dC/da\) grows as \(a^2\).</p>
 
 <h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">2.</span> Two ways to load the same crack</h3>
-<p class="text-slate-700 text-lg leading-8 mb-5"><strong>Dead weight (constant load).</strong> P stays fixed while the crack grows. Because the body gets softer, the loading point moves further and the weight does extra work. G depends on P<sup>2</sup> and dC/da, and P does not change, so G rises with <em>a</em>. In the double cantilever beam G grows as <em>a</em><sup>2</sup>. If R is constant, G pulls further ahead of R once the crack starts, and the crack accelerates. The infinite plate at constant stress behaves the same way, which is the Griffith instability from Part 1.</p>
-<p class="text-slate-700 text-lg leading-8 mb-5"><strong>Fixed grips (displacement control).</strong> Now &Delta; is fixed. Since P = &Delta;/C, the load drops as the crack grows and the body softens. Substituting gives</p>
-<div class="my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 font-serif-heading text-xl md:text-2xl text-slate-900">G = ( &Delta;<sup>2</sup> / 2B ) &middot; ( dC/da ) / C<sup>2</sup></div>
-<p class="text-slate-700 text-lg leading-8 mb-5">For the double cantilever beam this makes G fall as <em>a</em><sup>&minus;4</sup>. The crack advances only if you push &Delta; further, so it arrests on its own if you stop.</p>
+<p class="text-slate-700 text-lg leading-8 mb-5"><strong>Dead weight (constant load).</strong> \(P\) stays fixed while the crack grows. Because the body gets softer, the loading point moves further and the weight does extra work. \(G\) depends on \(P^2\) and \(dC/da\), and \(P\) does not change, so \(G\) rises with \(a\). In the double cantilever beam \(G\) grows as \(a^2\). If \(R\) is constant, \(G\) pulls further ahead of \(R\) once the crack starts, and the crack accelerates. The infinite plate at constant stress behaves the same way, which is the Griffith instability from Part 1.</p>
+<p class="text-slate-700 text-lg leading-8 mb-5"><strong>Fixed grips (displacement control).</strong> Now \(\Delta\) is fixed. Since \(P = \Delta/C\), the load drops as the crack grows and the body softens. Substituting gives</p>
+<div class="eq my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 text-slate-900 text-lg">\[ G = \frac{\Delta^{2}}{2B}\,\frac{1}{C^{2}}\,\frac{dC}{da} \]</div>
+<p class="text-slate-700 text-lg leading-8 mb-5">For the double cantilever beam this makes \(G\) fall as \(a^{-4}\). The crack advances only if you push \(\Delta\) further, so it arrests on its own if you stop.</p>
 <figure class="my-8 bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><div id="fig-g"></div>
 <figcaption class="text-sm text-slate-500 mt-3 text-center">Figure 1. Double cantilever beam, both curves starting at G = R. Under constant load G climbs away from R. Under fixed grips G drops below R and the crack stops.</figcaption></figure>
 
 <h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">3.</span> The energy picture</h3>
-<p class="text-slate-700 text-lg leading-8 mb-5">Under fixed grips the loading points do not move, so no external work enters. The crack can only draw on the elastic energy already stored in the body. That store is finite, and it shrinks as the load drops. Eventually G falls below R and the crack stops.</p>
+<p class="text-slate-700 text-lg leading-8 mb-5">Under fixed grips the loading points do not move, so no external work enters. The crack can only draw on the elastic energy already stored in the body. That store is finite, and it shrinks as the load drops. Eventually \(G\) falls below \(R\) and the crack stops.</p>
 <p class="text-slate-700 text-lg leading-8 mb-5">Under dead weight the load keeps moving and supplies external work. That supply does not run out, and the energy released per unit extension keeps rising.</p>
 
 <h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">4.</span> The general stability rule</h3>
-<p class="text-slate-700 text-lg leading-8 mb-5">For a crack to sit in stable equilibrium, G must equal R and the driving force must climb more slowly than the resistance does:</p>
-<div class="my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 font-serif-heading text-xl md:text-2xl text-slate-900">G = R &nbsp;&nbsp;and&nbsp;&nbsp; &part;G/&part;a &lt; dR/da</div>
+<p class="text-slate-700 text-lg leading-8 mb-5">For a crack to sit in stable equilibrium, \(G\) must equal \(R\) and the driving force must climb more slowly than the resistance does:</p>
+<div class="eq my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 text-slate-900 text-lg">\[ G = R \qquad\text{and}\qquad \frac{\partial G}{\partial a} < \frac{dR}{da} \]</div>
 <div class="grid md:grid-cols-2 gap-4 my-6">
-  <div class="rounded-xl p-5 text-white" style="background:#0f766e"><p class="text-xs uppercase tracking-widest opacity-80 mb-2">Flat R (ideal brittle)</p><p class="text-base leading-relaxed">dR/da = 0, so you need &part;G/&part;a &lt; 0. Met under displacement control for many geometries, and never under load control.</p></div>
-  <div class="rounded-xl p-5 text-white" style="background:#b45309"><p class="text-xs uppercase tracking-widest opacity-80 mb-2">Rising R-curve (metals, concrete)</p><p class="text-base leading-relaxed">dR/da &gt; 0, so growth can be stable even under load control for a while, until G's slope overtakes R's. That tangency point is the instability.</p></div>
+  <div class="rounded-xl p-5 text-white" style="background:#0f766e"><p class="text-xs uppercase tracking-widest opacity-80 mb-2">Flat R (ideal brittle)</p><p class="text-base leading-relaxed">\(dR/da = 0\), so you need \(\partial G/\partial a < 0\). Met under displacement control for many geometries, and never under load control.</p></div>
+  <div class="rounded-xl p-5 text-white" style="background:#b45309"><p class="text-xs uppercase tracking-widest opacity-80 mb-2">Rising R-curve (metals, concrete)</p><p class="text-base leading-relaxed">\(dR/da > 0\), so growth can be stable even under load control for a while, until the slope of \(G\) overtakes that of \(R\). That tangency point is the instability.</p></div>
 </div>
 <figure class="my-8 bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><div id="fig-r"></div>
 <figcaption class="text-sm text-slate-500 mt-3 text-center">Figure 2. A rising R-curve against load-control G curves at increasing load. The crack grows stably until a G curve just touches R, and then it runs away.</figcaption></figure>
@@ -96,7 +99,7 @@
   <p class="text-amber-400 font-semibold uppercase tracking-widest text-xs mb-2">Three loose ends</p>
   <h3 class="font-serif-heading text-2xl font-bold mb-5">Questions worth chasing</h3>
   <ul class="space-y-4 text-slate-200 leading-relaxed">
-    <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>Fixed grips are supposed to be the safe case, where G always falls as the crack grows. So why does a short crack in a centre-cracked plate refuse to follow the rule?</span></li>
+    <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>Fixed grips are supposed to be the safe case, where \(G\) always falls as the crack grows. So why does a short crack in a centre-cracked plate refuse to follow the rule?</span></li>
     <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>No real machine is perfectly rigid or perfectly soft. Somewhere between dead weight and fixed grips, the machine's own stiffness slips into the stability condition. Where?</span></li>
     <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>Dead weight is the worst case for stability. So how can a ductile metal, or a block of concrete, still grow a crack calmly under it?</span></li>
   </ul>
