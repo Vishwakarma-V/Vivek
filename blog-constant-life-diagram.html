@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Beyond the S-N Curve: The Constant Life Diagram | Vivek Vishwakarma</title>
+<meta name="description" content="How a constant life diagram is built from a family of S-N curves, and why it shows mean-stress effects that a single S-N curve cannot." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{--navy:#0f172a;--slate:#1e293b;--slate-light:#334155;--accent:#b45309;--accent-light:#d97706;--paper:#f8fafc;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background-color:#f4f6f8;color:var(--slate);}
+  .font-serif-heading{font-family:'Merriweather',serif;}
+  .hero-bg{background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#334155 100%);}
+  .nav-link{position:relative;}
+  .nav-link::after{content:'';position:absolute;left:0;bottom:-4px;width:0%;height:2px;background-color:var(--accent-light);transition:width .3s ease;}
+  .nav-link:hover::after{width:100%;}
+  .fade-in-section{opacity:0;transform:translateY(24px);transition:opacity .7s ease-out,transform .7s ease-out;}
+  .fade-in-section.is-visible{opacity:1;transform:translateY(0);}
+  ::-webkit-scrollbar{width:8px;}::-webkit-scrollbar-track{background:#e2e8f0;}::-webkit-scrollbar-thumb{background:var(--slate-light);border-radius:4px;}
+  figure svg{max-width:100%;height:auto;display:block;margin:0 auto;}
+  .eq{overflow-x:auto;}
+  mjx-container svg{display:inline-block;}
+</style>
+</head>
+<body class="antialiased">
+<nav class="fixed top-0 w-full z-50 bg-[#0f172a]/95 backdrop-blur-sm shadow-lg">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="text-white font-serif-heading text-lg font-bold tracking-wide">Home<span class="text-amber-500">.</span></a>
+    <div class="hidden md:flex space-x-8 text-slate-200 text-sm font-medium uppercase tracking-wider">
+      <a href="index.html#about" class="nav-link hover:text-amber-400">About</a>
+      <a href="index.html#experience" class="nav-link hover:text-amber-400">Experience</a>
+      <a href="index.html#publications" class="nav-link hover:text-amber-400">Publications</a>
+      <a href="research-methods.html" class="nav-link text-amber-400 hover:text-amber-300 transition-colors font-semibold">My Research Method</a>
+      <a href="blog.html" class="nav-link text-amber-400 hover:text-amber-300 transition-colors font-semibold">Mini Blog</a>
+      <a href="index.html#contact" class="nav-link hover:text-amber-400">Contact</a>
+    </div>
+    <button id="menu-btn" class="md:hidden text-white text-2xl focus:outline-none" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-[#0f172a] px-6 pb-4 flex flex-col space-y-3 text-slate-200 text-sm uppercase tracking-wider">
+    <a href="index.html#about" class="hover:text-amber-400">About</a>
+    <a href="index.html#experience" class="hover:text-amber-400">Experience</a>
+    <a href="index.html#publications" class="hover:text-amber-400">Publications</a>
+    <a href="research-methods.html" class="hover:text-amber-400">My Research Method</a>
+    <a href="blog.html" class="hover:text-amber-400">Mini Blog</a>
+    <a href="index.html#contact" class="hover:text-amber-400">Contact</a>
+  </div>
+</nav>
+<header class="hero-bg pt-32 pb-16 px-6 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle,#64748b 1px,transparent 1px);background-size:24px 24px;"></div>
+  <div class="max-w-3xl mx-auto relative z-10 text-white">
+    <a href="blog.html" class="text-amber-400 text-sm font-semibold hover:text-amber-300"><i class="fa-solid fa-arrow-left mr-2"></i>All posts</a>
+    <p class="text-amber-500 font-semibold uppercase tracking-widest text-sm mt-5 mb-3">Mini Blog · Fatigue Basics</p>
+    <h1 class="font-serif-heading text-3xl md:text-5xl font-bold leading-tight mb-5">Beyond the S–N Curve: What the Constant Life Diagram Shows That It Cannot</h1>
+    <p class="text-slate-300 text-lg leading-relaxed mb-5">An S–N curve is measured at one stress ratio. A constant life diagram is built from a whole family of them, and puts every combination of mean stress and amplitude on a single page.</p>
+    <p class="text-slate-400 text-sm"><i class="fa-regular fa-calendar mr-2"></i>14 December 2026 &nbsp;·&nbsp; <i class="fa-regular fa-clock mr-2"></i>8 min read &nbsp;·&nbsp; Vivek Vishwakarma</p>
+  </div>
+</header>
+<main class="fade-in-section py-16 px-6">
+<article class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm px-6 md:px-12 py-10">
+<p class="text-slate-700 text-lg leading-8 mb-5">Most fatigue data in the literature comes from one kind of test: completely reversed bending with zero mean stress. Real members almost never see that loading. The S–N curve is the first tool everyone learns, but it carries a hidden condition in its fine print, and the constant life diagram is the tool that removes it.</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-4 mb-4"><span class="text-amber-600">1.</span> Describing a stress cycle</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">A constant-amplitude cycle is fixed by its mean stress and amplitude. Two ratios are used to present fatigue data: the stress ratio \(R\) and the amplitude ratio \(A\).</p>
+<div class="eq my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 text-slate-900 text-lg">\[ \sigma_m=\frac{\sigma_{\max}+\sigma_{\min}}{2},\quad \sigma_a=\frac{\sigma_{\max}-\sigma_{\min}}{2},\quad R=\frac{\sigma_{\min}}{\sigma_{\max}},\quad A=\frac{\sigma_a}{\sigma_m}=\frac{1-R}{1+R} \]</div>
+<p class="text-slate-700 text-lg leading-8 mb-5">Fully reversed loading has \(R=-1\). Partially reversed loading has \(R\) negative but greater than \(-1\). A cycle between a peak and no load has \(R=0\). A cycle between two tensile stresses has \(0<R<1\). At \(R=1\) the stress does not vary at all, and the test becomes a sustained-load creep test rather than a fatigue test.</p>
+<figure class="my-8 bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><div id="fig-cycle"></div>
+<figcaption class="text-sm text-slate-500 mt-3 text-center">Figure 1. One constant-amplitude cycle. The amplitude rides on top of a mean stress, and both govern fatigue life.</figcaption></figure>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">2.</span> What the S–N curve gives you</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">High-cycle fatigue means a large number of cycles (\(N>10^5\)) at an elastically applied stress. Data are plotted as stress \(S\) against cycles to failure \(N\) on a log scale. \(S\) can be \(\sigma_{\max}\), \(\sigma_{\min}\) or \(\sigma_a\), and the relationship is determined for a specified mean stress or a specified ratio \(R\) or \(A\). The <em>fatigue life</em> is the number of cycles to failure at a given stress. The <em>fatigue strength</em> is the stress at which failure does not occur within a predetermined number of cycles.</p>
+<p class="text-slate-700 text-lg leading-8 mb-5">Steel and aluminum behave differently here. Steel has an endurance limit: below a certain stress it never fails. Aluminum has no true endurance limit, so it always fails if tested long enough, and its fatigue strength is usually quoted at a very large life such as \(5\times10^{8}\) cycles.</p>
+<figure class="my-8 bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><div id="fig-sn"></div>
+<figcaption class="text-sm text-slate-500 mt-3 text-center">Figure 2. Schematic S–N behavior. Steel flattens at an endurance limit, aluminum keeps declining.</figcaption></figure>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">3.</span> The hidden condition</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">Every S–N curve is tied to one mean stress or one ratio. Test the same material at a different \(R\) and you get a different curve, so a complete picture is a family of curves, one per ratio. Yet an increase in mean stress always reduces fatigue life. A bridge member under dead load, a bolt under preload and a weld with residual stress all run at a nonzero mean stress, and a curve measured at \(R=-1\) is silent about them.</p>
+<p class="text-slate-700 text-lg leading-8 mb-5">Designers also need an answer in a different form. They want to know which combinations of amplitude and mean stress are safe for a chosen life, not a life for one fixed ratio. That question is what the constant life diagram answers.</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">4.</span> Building the diagram from S–N curves</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">A constant life diagram is not a new kind of test. It is constructed from actual test data presented as a family of S–N curves. Pick a life, for example \(N=10^5\), and draw a horizontal line across the family. Each curve gives one stress amplitude at that life. Each of those amplitudes sits at a mean stress fixed by its ratio, \(\sigma_m=\sigma_a/A\). Plot the points on the mean stress–amplitude plane and join them. The \(R=-1\) curve gives the point on the amplitude axis. The \(R=+1\) case, with no cyclic load, becomes the ultimate strength on the mean stress axis.</p>
+<figure class="my-8 bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><div id="fig-build"></div>
+<figcaption class="text-sm text-slate-500 mt-3 text-center">Figure 3. Left: S–N curves at three stress ratios, cut at one life. Right: the cut becomes one constant-life line. Schematic, generated with a Goodman relation for illustration.</figcaption></figure>
+<p class="text-slate-700 text-lg leading-8 mb-5">Repeat for other lives and you get nested lines. Published diagrams for age-hardened 7075-T6 aluminum show lines from \(10^4\) to \(10^7\) cycles for smooth specimens, with notched specimens drawn on the same plane, together with lines of constant \(A\) and \(R\). The smooth-specimen lines end at a mean stress of 565 MPa, the ultimate strength of that alloy. Figure 4 shows that diagram, redrawn from the source. It plots the same data in both maximum/minimum and alternating/mean stress coordinates, which is why one diagram can serve many readers.</p>
+
+<figure class="my-8 bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><img src="fig7-constant-life-7075-T6.png" alt="Constant-life fatigue diagram for unnotched and notched 7075-T6 aluminum specimens, 10 to the 4 through 10 to the 7 cycles" loading="lazy" class="mx-auto rounded" />
+<figcaption class="text-sm text-slate-500 mt-3 text-center">Figure 4. Constant-life fatigue diagrams for unnotched (solid lines) and notched (dashed lines) 7075-T6 specimens, redrawn after E. Krempl, <em>Design for Fatigue Resistance</em>, Materials Selection and Design, Vol 20, ASM Handbook, ASM International, 1997. Curves were digitized from the original and are approximate.</figcaption></figure>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">5.</span> Why it is more than a re-plot</h3>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm border border-slate-200 rounded-xl">
+<thead class="bg-slate-100 text-slate-700 uppercase text-xs tracking-wide"><tr><th class="text-left p-3">Question</th><th class="text-left p-3">S–N curve</th><th class="text-left p-3">Constant life diagram</th></tr></thead>
+<tbody class="text-slate-700">
+<tr class="border-t border-slate-200"><td class="p-3 font-semibold">Stress ratios covered</td><td class="p-3">One per curve</td><td class="p-3">All, on one plane</td></tr>
+<tr class="border-t border-slate-200"><td class="p-3 font-semibold">Mean stress</td><td class="p-3">Fixed by the chosen \(R\)</td><td class="p-3">An explicit horizontal axis</td></tr>
+<tr class="border-t border-slate-200"><td class="p-3 font-semibold">Design question</td><td class="p-3">Life at one ratio</td><td class="p-3">Safe amplitude and mean combinations for a chosen life</td></tr>
+<tr class="border-t border-slate-200"><td class="p-3 font-semibold">Smooth versus notched</td><td class="p-3">Separate curves</td><td class="p-3">Compared on the same plane</td></tr>
+<tr class="border-t border-slate-200"><td class="p-3 font-semibold">Relation between them</td><td class="p-3">The raw data</td><td class="p-3">Each curve is one ray at constant \(A\)</td></tr>
+</tbody></table></div>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">6.</span> Three ways to draw the boundary</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">Often there are not enough tests to build the diagram point by point, so mean-stress relationships predict it from fully reversed data. Goodman proposed a straight line and Gerber a parabola. One expression covers both:</p>
+<div class="eq my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 text-slate-900 text-lg">\[ \sigma_a=\sigma_e\left[1-\left(\frac{\sigma_m}{\sigma_u}\right)^{x}\right],\qquad x=1\ \text{(Goodman)},\quad x=2\ \text{(Gerber)} \]</div>
+<p class="text-slate-700 text-lg leading-8 mb-5">Here \(\sigma_e\) is the fatigue limit for completely reversed bending. If the design is based on yield strength, as most are, replace \(\sigma_u\) by \(\sigma_y\) with \(x=1\) to get the still more conservative Soderberg line. Test data for ductile metals usually fall closer to the Gerber parabola. Because of scatter, and because notched data fall closer to the Goodman line, the more conservative Goodman relationship is often used in practice.</p>
+<figure class="my-8 bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><div id="fig-cld"></div>
+<figcaption class="text-sm text-slate-500 mt-3 text-center">Figure 5. Gerber, Goodman and Soderberg boundaries for the worked example (illustrative steel). The red dot is the operating cycle, and dashed lines are constant stress ratios.</figcaption></figure>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">7.</span> A worked example</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">For many steels the endurance limit lies between 0.35 and 0.60 of the tensile strength. Take an illustrative steel with \(\sigma_u=1000\) MPa, \(\sigma_y=800\) MPa and \(\sigma_e=500\) MPa, which is 0.5 of the tensile strength. It cycles between 600 and 200 MPa, so \(\sigma_a=200\) MPa, \(\sigma_m=400\) MPa, \(R=0.33\) and \(A=0.5\). The safety factor \(n\) against infinite life depends on the boundary you trust:</p>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm border border-slate-200 rounded-xl">
+<thead class="bg-slate-100 text-slate-700 uppercase text-xs tracking-wide"><tr><th class="text-left p-3">Boundary</th><th class="text-left p-3">Check at the operating point</th><th class="text-left p-3">Safety factor n</th></tr></thead>
+<tbody class="text-slate-700">
+<tr class="border-t border-slate-200"><td class="p-3 font-semibold">Soderberg</td><td class="p-3">\(200/500 + 400/800 = 0.90\)</td><td class="p-3">1.11</td></tr>
+<tr class="border-t border-slate-200"><td class="p-3 font-semibold">Goodman</td><td class="p-3">\(200/500 + 400/1000 = 0.80\)</td><td class="p-3">1.25</td></tr>
+<tr class="border-t border-slate-200"><td class="p-3 font-semibold">Gerber</td><td class="p-3">\(n\cdot200/500 + (n\cdot400/1000)^2 = 1\)</td><td class="p-3">1.55</td></tr>
+</tbody></table></div>
+<p class="text-slate-700 text-lg leading-8 mb-5">The three criteria give factors from 1.11 to 1.55 for the same cycle, so the choice of boundary matters. Goodman also converts the cycle into an equivalent fully reversed stress that can be read on an ordinary \(R=-1\) curve:</p>
+<div class="eq my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 text-slate-900 text-lg">\[ \sigma_{ar}=\frac{\sigma_a}{1-\sigma_m/\sigma_u}=\frac{200}{1-400/1000}\approx 333\ \text{MPa} \]</div>
+<p class="text-slate-700 text-lg leading-8 mb-5">A 200 MPa amplitude looks gentle on an \(R=-1\) curve, but with this mean stress the part is damaged as if it saw a 333 MPa reversed cycle.</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4">What the diagram does not remove</h3>
+<ul class="list-disc pl-6 space-y-2 text-slate-700 text-lg leading-8 mb-6">
+  <li><strong>Scatter.</strong> Specimens tested at the same stress fail at different lives. In one set of 57 specimens of 7075-T6 aluminum tested at 207 MPa, the distribution of lives was wide, and it widens further as stress decreases. A constant life line is a central curve through that scatter.</li>
+  <li><strong>The strength ceiling.</strong> The link between tensile strength and endurance limit holds up to about 40 HRC, roughly 1240 MPa tensile strength. Beyond that, scatter becomes too great to rely on, and endurance limit becomes very sensitive to surface condition, residual stress and inclusions.</li>
+  <li><strong>The testing.</strong> A diagram built from tests still needs S–N data at several ratios. The mean-stress relationships save tests, and they cost accuracy.</li>
+</ul>
+
+<div class="my-10 rounded-2xl p-6 md:p-8 text-white" style="background:linear-gradient(135deg,#0f172a 0%,#334155 100%)">
+  <p class="text-amber-400 font-semibold uppercase tracking-widest text-xs mb-2">Three loose ends</p>
+  <h3 class="font-serif-heading text-2xl font-bold mb-5">Questions worth chasing</h3>
+  <ul class="space-y-4 text-slate-200 leading-relaxed">
+    <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>Smooth specimens follow the Gerber parabola, yet notched specimens fall closer to the Goodman line. What does a notch change about how mean stress acts?</span></li>
+    <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>Each life is drawn as a single sharp line, while lives at one stress level can spread over a wide band that grows at low stress. What does the line actually promise a designer?</span></li>
+    <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>Everything here assumes elastic stress. Once cycling produces plastic strain, stress and strain are no longer proportional and the response forms a hysteresis loop. What replaces the stress axis then?</span></li>
+  </ul>
+  <p class="text-slate-300 text-sm mt-6">More on fatigue basics is coming in the next post.</p>
+</div>
+
+<p class="text-xs text-slate-500 mt-8 leading-relaxed"><strong>Reference.</strong> E. Krempl, <em>Design for Fatigue Resistance</em>, Materials Selection and Design, Vol 20, ASM Handbook, ASM International, 1997. Figure 4 is redrawn from this source.</p>
+<div class="border-t border-slate-200 pt-6 mt-10 flex flex-wrap justify-between gap-4 text-sm">
+  <a href="blog.html" class="text-amber-700 font-semibold hover:text-amber-800"><i class="fa-solid fa-arrow-left mr-2"></i>All posts</a>
+  <a href="research-methods.html" class="text-amber-700 font-semibold hover:text-amber-800">My research method<i class="fa-solid fa-arrow-right ml-2"></i></a>
+</div>
+</article>
+</main>
+<footer class="bg-[#0f172a] text-slate-500 text-center py-6 text-xs"><p>&copy; <span id="year"></span> Vivek Vishwakarma. Built with Tailwind CSS. Hosted on GitHub Pages.</p></footer>
+<script>
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const mb=document.getElementById('menu-btn'),mm=document.getElementById('mobile-menu');
+  mb.addEventListener('click',()=>mm.classList.toggle('hidden'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('is-visible')}),{threshold:.05});
+  document.querySelectorAll('.fade-in-section').forEach(el=>io.observe(el));
+</script>
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;p.appendChild(e);return e}
+function path(pts){return pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join("")}
+function axes(s,xl,yl,x0,y0,x1,y1){el(s,"line",{x1:x0,y1:y0,x2:x1,y2:y0,stroke:"#999"});el(s,"line",{x1:x0,y1:y0,x2:x0,y2:y1,stroke:"#999"});el(s,"text",{x:(x0+x1)/2,y:y0+34,"font-size":12.5,fill:"#444","text-anchor":"middle"},xl);el(s,"text",{x:x0-38,y:(y0+y1)/2,"font-size":12.5,fill:"#444",transform:`rotate(-90 ${x0-38} ${(y0+y1)/2})`,"text-anchor":"middle"},yl)}
+function arrow(s,x1,y1,x2,y2,c){el(s,"line",{x1,y1,x2,y2,stroke:c,"stroke-width":2.2});const a=Math.atan2(y2-y1,x2-x1),h=8;el(s,"path",{d:`M${x2} ${y2}L${x2-h*Math.cos(a-0.4)} ${y2-h*Math.sin(a-0.4)}L${x2-h*Math.cos(a+0.4)} ${y2-h*Math.sin(a+0.4)}Z`,fill:c})}
+
+const C=document.getElementById("fig-cycle");
+if(C){const s=el(C,"svg",{viewBox:"0 0 700 380",width:"100%"});axes(s,"time  →","stress σ",70,340,680,20);
+ const Y=v=>340-v*0.8,X=t=>70+t*610;
+ el(s,"line",{x1:70,x2:680,y1:Y(100),y2:Y(100),stroke:"#0d9488","stroke-width":1.4,"stroke-dasharray":"6 5"});
+ el(s,"line",{x1:70,x2:680,y1:Y(300),y2:Y(300),stroke:"#dc2626","stroke-width":1.4,"stroke-dasharray":"6 5"});
+ el(s,"line",{x1:70,x2:680,y1:Y(200),y2:Y(200),stroke:"#b45309","stroke-width":1.4,"stroke-dasharray":"2 4"});
+ const p=[];for(let i=0;i<=300;i++){const t=i/300;p.push([X(t),Y(200+100*Math.sin(t*2*Math.PI*3))])}
+ el(s,"path",{d:path(p),fill:"none",stroke:"#0f172a","stroke-width":3.5});
+ el(s,"text",{x:76,y:Y(300)-8,"font-size":14,fill:"#dc2626","font-weight":700},"σmax");
+ el(s,"text",{x:76,y:Y(100)+18,"font-size":14,fill:"#0d9488","font-weight":700},"σmin");
+ el(s,"text",{x:76,y:Y(200)-6,"font-size":14,fill:"#b45309","font-weight":700},"σm (mean)");
+ const xa=X(0.79);arrow(s,xa,Y(200),xa,Y(300)+2,"#2563eb");arrow(s,xa,Y(200),xa,Y(100)-2,"#2563eb");
+ el(s,"text",{x:xa+10,y:Y(250)+4,"font-size":14,fill:"#2563eb","font-weight":700},"σa");}
+
+const S=document.getElementById("fig-sn");
+if(S){const s=el(S,"svg",{viewBox:"0 0 700 400",width:"100%"});axes(s,"cycles to failure N (log scale)  →","stress amplitude",70,350,680,20);
+ const X=n=>70+((Math.log10(n)-3)/6)*610,Y=a=>350-a*330/1.0;
+ [3,4,5,6,7,8,9].forEach(k=>{el(s,"line",{x1:X(Math.pow(10,k)),x2:X(Math.pow(10,k)),y1:350,y2:355,stroke:"#999"});el(s,"text",{x:X(Math.pow(10,k)),y:370,"font-size":12,fill:"#555","text-anchor":"middle"},"10^"+k)});
+ const st=n=>Math.max(0.5,0.85*Math.pow(n/1e3,-0.0752)),al=n=>0.75*Math.pow(n/1e3,-0.075);
+ const mk=h=>{const p=[];for(let i=0;i<=120;i++){const n=Math.pow(10,3+i*6/120);p.push([X(n),Y(h(n))])}return path(p)};
+ el(s,"path",{d:mk(st),fill:"none",stroke:"#0f172a","stroke-width":4});
+ el(s,"path",{d:mk(al),fill:"none",stroke:"#b45309","stroke-width":4});
+ el(s,"line",{x1:X(1e6),x2:X(1e9),y1:Y(0.5),y2:Y(0.5),stroke:"#0f172a","stroke-width":1,"stroke-dasharray":"4 4"});
+ el(s,"text",{x:X(2e7),y:Y(0.5)-10,"font-size":13,fill:"#0f172a","font-weight":700},"steel: endurance limit");
+ el(s,"text",{x:90,y:Y(0.27),"font-size":13,fill:"#b45309","font-weight":700},"aluminum: no true endurance limit");
+ el(s,"line",{x1:200,y1:Y(0.27)-16,x2:X(4e4),y2:Y(al(4e4))+6,stroke:"#b45309","stroke-width":1.4});
+ el(s,"circle",{cx:X(5e8),cy:Y(al(5e8)),r:6,fill:"#b45309"});
+ el(s,"text",{x:X(5e8)-8,y:Y(al(5e8))+26,"font-size":12,fill:"#b45309","text-anchor":"end"},"fatigue strength quoted at 5×10^8");}
+
+const B=document.getElementById("fig-build");
+if(B){const s=el(B,"svg",{viewBox:"0 0 720 380",width:"100%"});
+ axes(s,"cycles to failure N (log)  →","stress amplitude σa",60,320,340,30);
+ const X=n=>60+((Math.log10(n)-3)/4)*280,Y=a=>320-a*270/0.9,sig=n=>Math.max(0.5,0.85*Math.pow(n/1e3,-0.0752));
+ const Av={"-1":1e9,"0":1,"0.5":1/3},cols={"-1":"#0d9488","0":"#b45309","0.5":"#7f1d1d"};
+ const sa=(r,n)=>{const ar=sig(n);if(r==="-1")return ar;return ar/(1+ar/Av[r])};
+ [3,4,5,6,7].forEach(k=>{el(s,"text",{x:X(Math.pow(10,k)),y:336,"font-size":11,fill:"#555","text-anchor":"middle"},"10^"+k)});
+ Object.keys(Av).forEach(r=>{const p=[];for(let i=0;i<=80;i++){const n=Math.pow(10,3+i*4/80);p.push([X(n),Y(sa(r,n))])}el(s,"path",{d:path(p),fill:"none",stroke:cols[r],"stroke-width":3.5});
+  el(s,"text",{x:X(1.1e3),y:Y(sa(r,1e3))-8+(r==="0"?-2:0),"font-size":12,fill:cols[r],"font-weight":700},"R = "+r)});
+ const N0=1e5;el(s,"line",{x1:X(N0),x2:X(N0),y1:320,y2:40,stroke:"#2563eb","stroke-width":1.6,"stroke-dasharray":"5 4"});
+ el(s,"text",{x:X(N0)+4,y:44,"font-size":12,fill:"#2563eb","font-weight":700},"N = 10^5");
+ Object.keys(Av).forEach(r=>el(s,"circle",{cx:X(N0),cy:Y(sa(r,N0)),r:6,fill:cols[r]}));
+ arrow(s,350,175,395,175,"#2563eb");
+ const x0=450,SX=m=>x0+m*250,SY=a=>320-a*270/0.9;
+ axes(s,"mean stress σm / σu  →","amplitude σa",x0,320,700,30);
+ el(s,"text",{x:SX(0),y:336,"font-size":11,fill:"#555","text-anchor":"middle"},"0");el(s,"text",{x:SX(1),y:336,"font-size":11,fill:"#555","text-anchor":"middle"},"1");
+ const pts=[[0,sa("-1",N0),"#0d9488"],[sa("0",N0)*Av["0"],sa("0",N0),"#b45309"],[sa("0.5",N0)/Av["0.5"],sa("0.5",N0),"#7f1d1d"],[1,0,"#111"]];
+ el(s,"path",{d:path(pts.map(p=>[SX(p[0]),SY(p[1])])),fill:"none",stroke:"#2563eb","stroke-width":3.5});
+ pts.forEach(p=>el(s,"circle",{cx:SX(p[0]),cy:SY(p[1]),r:6,fill:p[2]}));
+ el(s,"text",{x:SX(1)-4,y:SY(0)-12,"font-size":11,fill:"#111","text-anchor":"end"},"R = +1: ultimate");
+ el(s,"text",{x:SX(0.35),y:SY(0.5)-20,"font-size":12,fill:"#2563eb","font-weight":700},"constant life, N = 10^5");}
+
+const D=document.getElementById("fig-cld");
+if(D){const s=el(D,"svg",{viewBox:"0 0 700 440",width:"100%"});axes(s,"mean stress σm (MPa)  →","stress amplitude σa (MPa)",90,400,680,20);
+ const Su=1000,Se=500,Sy=800,sx=0.55,sy=0.74,X=m=>90+m*sx,Y=a=>400-a*sy;
+ [0,200,400,600,800,1000].forEach(v=>{el(s,"line",{x1:X(v),x2:X(v),y1:400,y2:405,stroke:"#999"});el(s,"text",{x:X(v),y:419,"font-size":11,fill:"#555","text-anchor":"middle"},v)});
+ [0,100,200,300,400,500].forEach(v=>{el(s,"line",{x1:85,x2:90,y1:Y(v),y2:Y(v),stroke:"#999"});el(s,"text",{x:80,y:Y(v)+4,"font-size":11,fill:"#555","text-anchor":"end"},v)});
+ const ray=(A,l)=>{const m=Math.min(1000,(Se*1.05)/(A+0.0001));const mm=Math.min(m,1000);el(s,"line",{x1:X(0),y1:Y(0),x2:X(mm),y2:Y(A*mm),stroke:"#6b7280","stroke-width":1.2,"stroke-dasharray":"5 5"});el(s,"text",{x:X(mm)+4,y:Y(A*mm)-4,"font-size":11,fill:"#6b7280"},l)};
+ ray(1,"R = 0 (A = 1)");ray(0.5,"R = 0.33 (A = 0.5)");ray(0.176,"R = 0.7");
+ const ln=(f,a,b,c,w,d)=>{const p=[];for(let i=0;i<=100;i++){const m=a+(b-a)*i/100;p.push([X(m),Y(f(m))])}el(s,"path",{d:path(p),fill:"none",stroke:c,"stroke-width":w,"stroke-dasharray":d||""})};
+ ln(m=>Sy-m,280,Sy,"#2563eb",1.6,"2 4");
+ ln(m=>Se*(1-m/Sy),0,Sy,"#7f1d1d",3);
+ ln(m=>Se*(1-m/Su),0,Su,"#0f766e",3.5);
+ ln(m=>Se*(1-(m/Su)*(m/Su)),0,Su,"#b45309",3.5);
+ el(s,"text",{x:X(700),y:Y(Se*(1-0.49))-10,"font-size":13,fill:"#b45309","font-weight":700},"Gerber");
+ el(s,"text",{x:X(780),y:Y(Se*(1-0.78))-10,"font-size":13,fill:"#0f766e","font-weight":700},"Goodman");
+ el(s,"text",{x:X(470),y:Y(Se*(1-470/Sy))-34,"font-size":13,fill:"#7f1d1d","font-weight":700},"Soderberg");
+ el(s,"text",{x:X(290),y:Y(Sy-290)-8,"font-size":11,fill:"#2563eb"},"σmax = σy");
+ el(s,"circle",{cx:X(400),cy:Y(200),r:8,fill:"#dc2626"});
+ el(s,"text",{x:X(400)+14,y:Y(200)+22,"font-size":13,fill:"#dc2626","font-weight":700},"operating cycle");
+ el(s,"text",{x:94,y:Y(Se)-8,"font-size":12,fill:"#444"},"σe");}
+})();
+</script>
+</body>
+</html>
