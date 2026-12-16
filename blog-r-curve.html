@@ -91,14 +91,14 @@
     <label class="block"><span class="font-semibold">Loading system</span> <span id="v-s" class="text-amber-700 font-semibold"></span><input id="s-s" type="range" min="0" max="100" step="1" value="0"><span class="flex justify-between text-xs text-slate-500"><span>dead weight</span><span>rigid grips</span></span></label>
   </div>
   <div id="rc-status" class="rounded-xl px-4 py-3 text-sm font-semibold mb-4"></div>
-  <div class="grid md:grid-cols-2 gap-4">
+  <div class="grid grid-cols-1 gap-4">
     <div class="bg-white border border-slate-200 rounded-xl p-2"><div id="rc-a"></div></div>
     <div class="bg-white border border-slate-200 rounded-xl p-2"><div id="rc-b"></div></div>
   </div>
   <p id="rc-nums" class="text-xs text-slate-500 mt-3 leading-relaxed"></p>
 </div>
-<p class="text-sm text-slate-500 -mt-4 mb-6 text-center">Figure 1. Left: driving force G at the chosen load (colored) and at the critical load (dashed grey) against the resistance curve R. Right: the load needed to hold the crack in equilibrium at each crack length. The curve rises while growth is stable and falls once it is unstable, and the peak is the critical load.</p>
-<p class="text-slate-700 text-lg leading-8 mb-5">Try the first preset. With a flat \(R\) and dead weight, the equilibrium-load curve on the right starts falling at once, so the crack is unstable the moment it starts. Switch to the rising \(R\) preset and the curve climbs first. The crack can grow stably, and you must keep raising the load, until the peak. The tangency point sits further along the crack than the initiation point, which is the practical signature of a rising R-curve: stable crack growth before failure.</p>
+<p class="text-sm text-slate-500 -mt-4 mb-6 text-center">Figure 1. Top: driving force G at the chosen load (colored) and at the critical load (dashed grey) against the resistance curve R. Bottom: the load needed to hold the crack in equilibrium at each crack length. The curve rises while growth is stable and falls once it is unstable, and the peak is the critical load.</p>
+<p class="text-slate-700 text-lg leading-8 mb-5">Try the first preset. With a flat \(R\) and dead weight, the equilibrium-load curve below starts falling at once, so the crack is unstable the moment it starts. Switch to the rising \(R\) preset and the curve climbs first. The crack can grow stably, and you must keep raising the load, until the peak. The tangency point sits further along the crack than the initiation point, which is the practical signature of a rising R-curve: stable crack growth before failure.</p>
 
 <h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">4.</span> Why R rises</h3>
 <p class="text-slate-700 text-lg leading-8 mb-5">In ductile metals, \(R\) rises because the plastic zone grows with the crack until it reaches a steady size, then \(R\) plateaus. In thin sections the plateau is higher because more plane stress develops. In concrete and other quasi-brittle materials, the fracture process zone behind the tip, with its microcracking and aggregate bridging, must develop first. \(R\) rises until that zone is fully formed, then flattens.</p>
@@ -121,7 +121,7 @@
     <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>A large concrete beam can snap back while a small one does not. Using the two sides of the stability inequality, where does the difference come from?</span></li>
     <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>All of this rests on \(G\) and \(K\), which assume the plastic zone is small. What replaces them when it is not?</span></li>
   </ul>
-  <p class="text-slate-300 text-sm mt-6">The J-integral and crack-tip opening displacement extend this logic beyond linear elasticity.</p>
+  <p class="text-slate-300 text-sm mt-6">The J-integral and crack-tip opening displacement extend this logic beyond linear elasticity. That is the next post.</p>
 </div>
 
 <div class="border-t border-slate-200 pt-6 mt-10 flex flex-wrap justify-between gap-4 text-sm">
@@ -163,47 +163,47 @@ function model(){
 function panelA(m){
   const box=$("rc-a");box.innerHTML="";
   const s=el(box,"svg",{viewBox:"0 0 520 380",width:"100%"});
-  const L=58,Rr=500,T=18,B=320,ymax=5;
+  const L=68,Rr=500,T=18,B=320,ymax=5;
   const X=a=>L+(a-A0)/(A1-A0)*(Rr-L),Y=v=>B-v/ymax*(B-T);
   el(s,"line",{x1:L,y1:B,x2:Rr,y2:B,stroke:"#999"});el(s,"line",{x1:L,y1:B,x2:L,y2:T,stroke:"#999"});
-  [1,1.5,2,2.5,3].forEach(v=>{el(s,"line",{x1:X(v),x2:X(v),y1:B,y2:B+5,stroke:"#999"});el(s,"text",{x:X(v),y:B+20,"font-size":15,fill:"#555","text-anchor":"middle"},v)});
-  [0,1,2,3,4,5].forEach(v=>{el(s,"line",{x1:L-5,x2:L,y1:Y(v),y2:Y(v),stroke:"#999"});el(s,"text",{x:L-9,y:Y(v)+4,"font-size":15,fill:"#555","text-anchor":"end"},v)});
-  el(s,"text",{x:(L+Rr)/2,y:B+44,"font-size":13,fill:"#444","text-anchor":"middle"},"crack length  a / a\u2080  \u2192");
-  el(s,"text",{x:16,y:(T+B)/2,"font-size":13,fill:"#444",transform:`rotate(-90 16 ${(T+B)/2})`,"text-anchor":"middle"},"G, R  (units of R\u2080)");
+  [1,1.5,2,2.5,3].forEach(v=>{el(s,"line",{x1:X(v),x2:X(v),y1:B,y2:B+5,stroke:"#999"});el(s,"text",{x:X(v),y:B+23,"font-size":15,fill:"#555","text-anchor":"middle"},v)});
+  [0,1,2,3,4,5].forEach(v=>{el(s,"line",{x1:L-5,x2:L,y1:Y(v),y2:Y(v),stroke:"#999"});el(s,"text",{x:L-10,y:Y(v)+4,"font-size":15,fill:"#555","text-anchor":"end"},v)});
+  el(s,"text",{x:(L+Rr)/2,y:B+50,"font-size":16,fill:"#444","text-anchor":"middle"},"crack length  a / a\u2080  \u2192");
+  el(s,"text",{x:18,y:(T+B)/2,"font-size":16,fill:"#444",transform:`rotate(-90 18 ${(T+B)/2})`,"text-anchor":"middle"},"G, R  (units of R\u2080)");
   const curve=(f,col,w,dash)=>{const p=[];for(let i=0;i<N;i++){const a=m.as[i],v=f(a);if(v<=ymax*1.04)p.push([X(a),Y(Math.min(v,ymax*1.04))])}if(p.length>1)el(s,"path",{d:path(p),fill:"none",stroke:col,"stroke-width":w,"stroke-dasharray":dash||"","stroke-linecap":"round"})};
   curve(a=>m.Pc*m.Pc*g(a,m.K),"#94a3b8",2.2,"6 5");
   curve(a=>m.P0*m.P0*g(a,m.K),m.state==="unstable"||m.state==="beyond"?"#dc2626":"#0d9488",3.6);
   curve(m.R,"#0f172a",4.6);
   el(s,"circle",{cx:X(1),cy:Y(1),r:5.5,fill:"#0f172a"});
-  el(s,"text",{x:X(1)+8,y:Y(1)+16,"font-size":11.5,fill:"#0f172a"},"initiation");
+  el(s,"text",{x:X(1)+8,y:Y(1)+16,"font-size":14.5,fill:"#0f172a"},"initiation");
   el(s,"circle",{cx:X(m.ac),cy:Y(m.Pc*m.Pc*g(m.ac,m.K)),r:7,fill:"none",stroke:"#7c3aed","stroke-width":2.6});
-  el(s,"text",{x:Math.min(X(m.ac)+10,Rr-92),y:Math.max(Y(m.Pc*m.Pc*g(m.ac,m.K))-12,T+12),"font-size":12,fill:"#7c3aed","font-weight":700},m.edge==="mid"?"tangency":(m.edge==="start"?"tangent at start":"no tangency"));
+  el(s,"text",{x:Math.min(X(m.ac)+10,Rr-110),y:Math.max(Y(m.Pc*m.Pc*g(m.ac,m.K))-12,T+12),"font-size":15,fill:"#7c3aed","font-weight":700},m.edge==="mid"?"tangency":(m.edge==="start"?"tangent at start":"no tangency"));
   if(m.astar!==null){const v=m.R(m.astar);el(s,"circle",{cx:X(m.astar),cy:Y(v),r:6.5,fill:"#0d9488"});}
-  el(s,"text",{x:L+8,y:Y(Math.min(m.R(A1),ymax))-8,"font-size":12,fill:"#0f172a","font-weight":700},"R(a)");
+  el(s,"text",{x:L+8,y:Y(Math.min(m.R(A1),ymax))-8,"font-size":15,fill:"#0f172a","font-weight":700},"R(a)");
   const y1=m.P0*m.P0*g(1.9,m.K);
-  el(s,"text",{x:Rr-6,y:T+14,"font-size":11.5,fill:m.state==="unstable"||m.state==="beyond"?"#dc2626":"#0d9488","font-weight":700,"text-anchor":"end"},"G at applied load");
-  el(s,"text",{x:Rr-6,y:T+30,"font-size":11.5,fill:"#64748b","text-anchor":"end"},"G at critical load");
+  el(s,"text",{x:Rr-6,y:T+14,"font-size":14.5,fill:m.state==="unstable"||m.state==="beyond"?"#dc2626":"#0d9488","font-weight":700,"text-anchor":"end"},"G at applied load");
+  el(s,"text",{x:Rr-6,y:T+30,"font-size":14.5,fill:"#64748b","text-anchor":"end"},"G at critical load");
 }
 function panelB(m){
   const box=$("rc-b");box.innerHTML="";
   const s=el(box,"svg",{viewBox:"0 0 520 380",width:"100%"});
-  const L=58,Rr=500,T=18,B=320;
+  const L=68,Rr=500,T=18,B=320;
   let ymax=Math.max(1.5,Math.ceil(Math.max(m.Pc,m.P0)*10+1)/10*1.04);
   const X=a=>L+(a-A0)/(A1-A0)*(Rr-L),Y=v=>B-v/ymax*(B-T);
   el(s,"line",{x1:L,y1:B,x2:Rr,y2:B,stroke:"#999"});el(s,"line",{x1:L,y1:B,x2:L,y2:T,stroke:"#999"});
-  [1,1.5,2,2.5,3].forEach(v=>{el(s,"line",{x1:X(v),x2:X(v),y1:B,y2:B+5,stroke:"#999"});el(s,"text",{x:X(v),y:B+20,"font-size":12,fill:"#555","text-anchor":"middle"},v)});
-  const step=ymax>3?1:0.5;for(let v=0;v<=ymax;v+=step){el(s,"line",{x1:L-5,x2:L,y1:Y(v),y2:Y(v),stroke:"#999"});el(s,"text",{x:L-9,y:Y(v)+4,"font-size":12,fill:"#555","text-anchor":"end"},v)}
-  el(s,"text",{x:(L+Rr)/2,y:B+44,"font-size":13,fill:"#444","text-anchor":"middle"},"crack length  a / a\u2080  \u2192");
-  el(s,"text",{x:16,y:(T+B)/2,"font-size":13,fill:"#444",transform:`rotate(-90 16 ${(T+B)/2})`,"text-anchor":"middle"},"load for equilibrium  P / P\u2080,init");
+  [1,1.5,2,2.5,3].forEach(v=>{el(s,"line",{x1:X(v),x2:X(v),y1:B,y2:B+5,stroke:"#999"});el(s,"text",{x:X(v),y:B+23,"font-size":15,fill:"#555","text-anchor":"middle"},v)});
+  const step=ymax>3?1:0.5;for(let v=0;v<=ymax;v+=step){el(s,"line",{x1:L-5,x2:L,y1:Y(v),y2:Y(v),stroke:"#999"});el(s,"text",{x:L-10,y:Y(v)+4,"font-size":15,fill:"#555","text-anchor":"end"},v)}
+  el(s,"text",{x:(L+Rr)/2,y:B+50,"font-size":16,fill:"#444","text-anchor":"middle"},"crack length  a / a\u2080  \u2192");
+  el(s,"text",{x:18,y:(T+B)/2,"font-size":16,fill:"#444",transform:`rotate(-90 18 ${(T+B)/2})`,"text-anchor":"middle"},"load for equilibrium  P / P\u2080,init");
   const pts=m.as.map((a,i)=>[X(a),Y(m.Pe[i])]);
   if(m.im>0)el(s,"path",{d:path(pts.slice(0,m.im+1)),fill:"none",stroke:"#0d9488","stroke-width":4.4,"stroke-linecap":"round"});
   if(m.im<N-1)el(s,"path",{d:path(pts.slice(m.im)),fill:"none",stroke:"#dc2626","stroke-width":4.4,"stroke-linecap":"round"});
   el(s,"line",{x1:L,x2:Rr,y1:Y(m.P0),y2:Y(m.P0),stroke:"#b45309","stroke-width":1.8,"stroke-dasharray":"6 5"});
-  el(s,"text",{x:Rr-4,y:Y(m.P0)-6,"font-size":12,fill:"#b45309","font-weight":700,"text-anchor":"end"},"applied load");
+  el(s,"text",{x:Rr-4,y:Y(m.P0)-6,"font-size":15,fill:"#b45309","font-weight":700,"text-anchor":"end"},"applied load");
   el(s,"circle",{cx:X(m.ac),cy:Y(m.Pc),r:7,fill:"none",stroke:"#7c3aed","stroke-width":2.6});
-  el(s,"text",{x:Math.min(X(m.ac)+10,Rr-70),y:Y(m.Pc)-12,"font-size":12,fill:"#7c3aed","font-weight":700},"peak = critical load");
+  el(s,"text",{x:Math.min(X(m.ac)+10,Rr-120),y:Y(m.Pc)-12,"font-size":15,fill:"#7c3aed","font-weight":700},"peak = critical load");
   if(m.astar!==null)el(s,"circle",{cx:X(m.astar),cy:Y(m.P0),r:6.5,fill:"#0d9488"});
-  const leg=(x,y,c,t)=>{el(s,"line",{x1:x,x2:x+22,y1:y,y2:y,stroke:c,"stroke-width":4});el(s,"text",{x:x+28,y:y+4,"font-size":11.5,fill:"#444"},t)};
+  const leg=(x,y,c,t)=>{el(s,"line",{x1:x,x2:x+22,y1:y,y2:y,stroke:c,"stroke-width":4});el(s,"text",{x:x+28,y:y+4,"font-size":14.5,fill:"#444"},t)};
   leg(L+14,B-34,"#0d9488","stable branch");leg(L+14,B-16,"#dc2626","unstable branch");
 }
 function status(m){
