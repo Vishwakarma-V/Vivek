@@ -166,8 +166,8 @@ function panelA(m){
   const L=58,Rr=500,T=18,B=320,ymax=5;
   const X=a=>L+(a-A0)/(A1-A0)*(Rr-L),Y=v=>B-v/ymax*(B-T);
   el(s,"line",{x1:L,y1:B,x2:Rr,y2:B,stroke:"#999"});el(s,"line",{x1:L,y1:B,x2:L,y2:T,stroke:"#999"});
-  [1,1.5,2,2.5,3].forEach(v=>{el(s,"line",{x1:X(v),x2:X(v),y1:B,y2:B+5,stroke:"#999"});el(s,"text",{x:X(v),y:B+20,"font-size":12,fill:"#555","text-anchor":"middle"},v)});
-  [0,1,2,3,4,5].forEach(v=>{el(s,"line",{x1:L-5,x2:L,y1:Y(v),y2:Y(v),stroke:"#999"});el(s,"text",{x:L-9,y:Y(v)+4,"font-size":12,fill:"#555","text-anchor":"end"},v)});
+  [1,1.5,2,2.5,3].forEach(v=>{el(s,"line",{x1:X(v),x2:X(v),y1:B,y2:B+5,stroke:"#999"});el(s,"text",{x:X(v),y:B+20,"font-size":15,fill:"#555","text-anchor":"middle"},v)});
+  [0,1,2,3,4,5].forEach(v=>{el(s,"line",{x1:L-5,x2:L,y1:Y(v),y2:Y(v),stroke:"#999"});el(s,"text",{x:L-9,y:Y(v)+4,"font-size":15,fill:"#555","text-anchor":"end"},v)});
   el(s,"text",{x:(L+Rr)/2,y:B+44,"font-size":13,fill:"#444","text-anchor":"middle"},"crack length  a / a\u2080  \u2192");
   el(s,"text",{x:16,y:(T+B)/2,"font-size":13,fill:"#444",transform:`rotate(-90 16 ${(T+B)/2})`,"text-anchor":"middle"},"G, R  (units of R\u2080)");
   const curve=(f,col,w,dash)=>{const p=[];for(let i=0;i<N;i++){const a=m.as[i],v=f(a);if(v<=ymax*1.04)p.push([X(a),Y(Math.min(v,ymax*1.04))])}if(p.length>1)el(s,"path",{d:path(p),fill:"none",stroke:col,"stroke-width":w,"stroke-dasharray":dash||"","stroke-linecap":"round"})};
