@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How a Rising R-Curve Changes the Stability Rule | Vivek Vishwakarma</title>
+<meta name="description" content="Why a rising R-curve lets a crack grow stably under dead load until a tangency point, with an interactive stability explorer." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{--navy:#0f172a;--slate:#1e293b;--slate-light:#334155;--accent:#b45309;--accent-light:#d97706;--paper:#f8fafc;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background-color:#f4f6f8;color:var(--slate);}
+  .font-serif-heading{font-family:'Merriweather',serif;}
+  .hero-bg{background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#334155 100%);}
+  .nav-link{position:relative;}
+  .nav-link::after{content:'';position:absolute;left:0;bottom:-4px;width:0%;height:2px;background-color:var(--accent-light);transition:width .3s ease;}
+  .nav-link:hover::after{width:100%;}
+  .fade-in-section{opacity:0;transform:translateY(24px);transition:opacity .7s ease-out,transform .7s ease-out;}
+  .fade-in-section.is-visible{opacity:1;transform:translateY(0);}
+  ::-webkit-scrollbar{width:8px;}::-webkit-scrollbar-track{background:#e2e8f0;}::-webkit-scrollbar-thumb{background:var(--slate-light);border-radius:4px;}
+  figure svg{max-width:100%;height:auto;display:block;margin:0 auto;}
+  .eq{overflow-x:auto;}
+  input[type=range]{accent-color:#b45309;width:100%;}
+  .btn-p{border:1px solid #cbd5e1;background:#fff;border-radius:9999px;padding:6px 12px;font-size:12px;font-weight:600;color:#334155;transition:.2s}.btn-p:hover{background:#b45309;color:#fff;border-color:#b45309}
+  mjx-container svg{display:inline-block;}
+</style>
+</head>
+<body class="antialiased">
+<nav class="fixed top-0 w-full z-50 bg-[#0f172a]/95 backdrop-blur-sm shadow-lg">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="text-white font-serif-heading text-lg font-bold tracking-wide">Home<span class="text-amber-500">.</span></a>
+    <div class="hidden md:flex space-x-8 text-slate-200 text-sm font-medium uppercase tracking-wider">
+      <a href="index.html#about" class="nav-link hover:text-amber-400">About</a>
+      <a href="index.html#experience" class="nav-link hover:text-amber-400">Experience</a>
+      <a href="index.html#publications" class="nav-link hover:text-amber-400">Publications</a>
+      <a href="research-methods.html" class="nav-link text-amber-400 hover:text-amber-300 transition-colors font-semibold">My Research Method</a>
+      <a href="blog.html" class="nav-link text-amber-400 hover:text-amber-300 transition-colors font-semibold">Mini Blog</a>
+      <a href="index.html#contact" class="nav-link hover:text-amber-400">Contact</a>
+    </div>
+    <button id="menu-btn" class="md:hidden text-white text-2xl focus:outline-none" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-[#0f172a] px-6 pb-4 flex flex-col space-y-3 text-slate-200 text-sm uppercase tracking-wider">
+    <a href="index.html#about" class="hover:text-amber-400">About</a>
+    <a href="index.html#experience" class="hover:text-amber-400">Experience</a>
+    <a href="index.html#publications" class="hover:text-amber-400">Publications</a>
+    <a href="research-methods.html" class="hover:text-amber-400">My Research Method</a>
+    <a href="blog.html" class="hover:text-amber-400">Mini Blog</a>
+    <a href="index.html#contact" class="hover:text-amber-400">Contact</a>
+  </div>
+</nav>
+<header class="hero-bg pt-32 pb-16 px-6 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle,#64748b 1px,transparent 1px);background-size:24px 24px;"></div>
+  <div class="max-w-3xl mx-auto relative z-10 text-white">
+    <a href="blog.html" class="text-amber-400 text-sm font-semibold hover:text-amber-300"><i class="fa-solid fa-arrow-left mr-2"></i>All posts</a>
+    <p class="text-amber-500 font-semibold uppercase tracking-widest text-sm mt-5 mb-3">Mini Blog · Fracture Mechanics · Part 3</p>
+    <h1 class="font-serif-heading text-3xl md:text-5xl font-bold leading-tight mb-5">How a Rising R-Curve Changes the Stability Rule</h1>
+    <p class="text-slate-300 text-lg leading-relaxed mb-5">With a flat resistance, a crack is stable only if G is falling. With a rising resistance, G may keep rising, as long as it rises more slowly than R. Move the sliders and watch where stability ends.</p>
+    <p class="text-slate-400 text-sm"><i class="fa-regular fa-calendar mr-2"></i>16 December 2026 &nbsp;·&nbsp; <i class="fa-regular fa-clock mr-2"></i>8 min read &nbsp;·&nbsp; Vivek Vishwakarma</p>
+  </div>
+</header>
+<main class="fade-in-section py-16 px-6">
+<article class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm px-6 md:px-12 py-10">
+<p class="text-slate-700 text-lg leading-8 mb-5">In <a href="blog-crack-stability.html" class="text-amber-700 font-semibold hover:text-amber-800">Part 2</a> the stability test was short: a crack is stable only if \(G\) falls as it grows. That test assumed the material's resistance \(R\) stays flat. Real ductile metals and concrete do not behave that way. Their resistance climbs as the crack extends, and that single change turns the test from "\(G\) is falling" into "\(G\) is rising more slowly than \(R\)".</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-4 mb-4"><span class="text-amber-600">1.</span> The stability condition</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">Take the crack to be in equilibrium when \(G = R(a)\). For that equilibrium to be stable, a small extra extension must hand the advantage to resistance over driving force:</p>
+<div class="eq my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 text-slate-900 text-lg">\[ G=R(a)\qquad\text{and}\qquad \frac{\partial G}{\partial a}<\frac{dR}{da} \]</div>
+<p class="text-slate-700 text-lg leading-8 mb-5">With a flat \(R\), \(dR/da=0\) and the condition becomes \(\partial G/\partial a<0\). That is the version from Part 2, and it is why load control, where \(G\) rises, always fails. With a rising \(R\) the right-hand side is positive. \(G\) is now allowed to rise with \(a\), provided its slope stays below the slope of \(R\).</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">2.</span> What the slope of G looks like</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">Using \(G = \dfrac{P^{2}}{2B}\dfrac{dC}{da}\), two limits matter. Under dead-weight load the slope is the slope at fixed \(P\). For the Griffith plate, \(G\) grows linearly with \(a\), so that slope is simply \(G/a\). If the crack sits in a machine of compliance \(C_m\) and the <em>total</em> displacement is held fixed, the load falls as the crack opens, and the slope picks up a correction:</p>
+<div class="eq my-6 text-center bg-slate-50 border border-slate-200 rounded-xl py-5 px-4 text-slate-900 text-lg">\[ \left.\frac{dG}{da}\right|_{\Delta}=\left(\frac{\partial G}{\partial a}\right)_{P}-\frac{2\,G\,C'}{C+C_m}, \qquad C'=\frac{dC}{da} \]</div>
+<p class="text-slate-700 text-lg leading-8 mb-5">Set \(C_m\to\infty\) and you recover dead weight. Set \(C_m=0\) and you recover pure displacement control. Every real testing machine sits somewhere in between, which is where the stiffness of the machine enters the stability condition.</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">3.</span> The graphical picture</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">Plot \(G\) and \(R\) against crack length. \(R\) is a single curve that starts at the initial crack length, rises, and usually levels off. \(G\) is a family of curves, one per load level. Raise the load and the \(G\) curve lifts until it first touches \(R\). From there two things can happen. If \(G\) crosses \(R\) from below with a smaller slope, the crack extends a little and stops, so you must raise the load to continue. That is stable growth. Instability arrives when the \(G\) curve is tangent to \(R\): both \(G=R\) and \(\partial G/\partial a = dR/da\) hold at the same point. Past that, \(G\) exceeds \(R\) and the crack runs.</p>
+<p class="text-slate-700 text-lg leading-8 mb-5">The figure below lets you test this. The model is a Griffith-type crack whose load is applied through a machine of adjustable stiffness. Lengths are normalized by the initial crack length and \(G\), \(R\) by the initiation resistance, so the crack starts growing at a load of exactly 1.</p>
+
+<div id="rc-app" class="my-8 bg-slate-50 border border-slate-200 rounded-2xl p-4 md:p-6 shadow-sm">
+  <p class="text-xs font-semibold uppercase tracking-widest text-amber-600 mb-1">Interactive figure</p>
+  <h4 class="font-serif-heading text-lg font-bold text-slate-900 mb-3">Stability explorer: G against R</h4>
+  <div class="flex flex-wrap gap-2 mb-4" id="rc-presets"></div>
+  <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 mb-4 text-sm text-slate-700">
+    <label class="block"><span class="font-semibold">Applied load \(P_0\)</span> <span id="v-p" class="text-amber-700 font-semibold"></span><input id="s-p" type="range" min="0.6" max="2.2" step="0.01" value="1.12"></label>
+    <label class="block"><span class="font-semibold">Plateau resistance \(R_\infty/R_0\)</span> <span id="v-r" class="text-amber-700 font-semibold"></span><input id="s-r" type="range" min="1" max="4" step="0.05" value="2.8"></label>
+    <label class="block"><span class="font-semibold">Development length \(\ell/a_0\)</span> <span id="v-l" class="text-amber-700 font-semibold"></span><input id="s-l" type="range" min="0.1" max="1.5" step="0.01" value="0.6"></label>
+    <label class="block"><span class="font-semibold">Loading system</span> <span id="v-s" class="text-amber-700 font-semibold"></span><input id="s-s" type="range" min="0" max="100" step="1" value="0"><span class="flex justify-between text-xs text-slate-500"><span>dead weight</span><span>rigid grips</span></span></label>
+  </div>
+  <div id="rc-status" class="rounded-xl px-4 py-3 text-sm font-semibold mb-4"></div>
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="bg-white border border-slate-200 rounded-xl p-2"><div id="rc-a"></div></div>
+    <div class="bg-white border border-slate-200 rounded-xl p-2"><div id="rc-b"></div></div>
+  </div>
+  <p id="rc-nums" class="text-xs text-slate-500 mt-3 leading-relaxed"></p>
+</div>
+<p class="text-sm text-slate-500 -mt-4 mb-6 text-center">Figure 1. Left: driving force G at the chosen load (colored) and at the critical load (dashed grey) against the resistance curve R. Right: the load needed to hold the crack in equilibrium at each crack length. The curve rises while growth is stable and falls once it is unstable, and the peak is the critical load.</p>
+<p class="text-slate-700 text-lg leading-8 mb-5">Try the first preset. With a flat \(R\) and dead weight, the equilibrium-load curve on the right starts falling at once, so the crack is unstable the moment it starts. Switch to the rising \(R\) preset and the curve climbs first. The crack can grow stably, and you must keep raising the load, until the peak. The tangency point sits further along the crack than the initiation point, which is the practical signature of a rising R-curve: stable crack growth before failure.</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4"><span class="text-amber-600">4.</span> Why R rises</h3>
+<p class="text-slate-700 text-lg leading-8 mb-5">In ductile metals, \(R\) rises because the plastic zone grows with the crack until it reaches a steady size, then \(R\) plateaus. In thin sections the plateau is higher because more plane stress develops. In concrete and other quasi-brittle materials, the fracture process zone behind the tip, with its microcracking and aggregate bridging, must develop first. \(R\) rises until that zone is fully formed, then flattens.</p>
+<figure class="my-8 bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><div id="fig-zone"></div>
+<figcaption class="text-sm text-slate-500 mt-3 text-center">Figure 2. Schematic of a fracture process zone in concrete (left) and the resulting R-curve (right). Resistance climbs while the zone develops, and levels off once it is fully formed. Not to scale.</figcaption></figure>
+<p class="text-slate-700 text-lg leading-8 mb-5">This has a size-effect consequence, which is the standard understanding rather than something derived here. In a small specimen the zone fills a large share of the ligament, so the R-curve is still rising at failure and the response looks ductile. In a large specimen the plateau is reached early and the behavior is close to linear elastic fracture mechanics. For that reason, R-curves in concrete are not a pure material property: they depend on specimen size and geometry.</p>
+
+<h3 class="font-serif-heading text-2xl font-bold text-slate-900 mt-12 mb-4">The result in one line each</h3>
+<div class="grid md:grid-cols-3 gap-4 my-6">
+  <div class="rounded-xl p-5 text-white" style="background:#0f766e"><p class="text-xs uppercase tracking-widest opacity-80 mb-2">Flat R</p><p class="text-base leading-relaxed">The crack is stable only if \(G\) falls with \(a\).</p></div>
+  <div class="rounded-xl p-5 text-white" style="background:#b45309"><p class="text-xs uppercase tracking-widest opacity-80 mb-2">Rising R</p><p class="text-base leading-relaxed">The crack is stable while \(G\) rises more slowly than \(R\), and fails at tangency.</p></div>
+  <div class="rounded-xl p-5 text-white" style="background:#334155"><p class="text-xs uppercase tracking-widest opacity-80 mb-2">Plateau reached</p><p class="text-base leading-relaxed">The condition collapses back to the flat-\(R\) case.</p></div>
+</div>
+
+<div class="my-10 rounded-2xl p-6 md:p-8 text-white" style="background:linear-gradient(135deg,#0f172a 0%,#334155 100%)">
+  <p class="text-amber-400 font-semibold uppercase tracking-widest text-xs mb-2">Three loose ends</p>
+  <h3 class="font-serif-heading text-2xl font-bold mb-5">Questions worth chasing</h3>
+  <ul class="space-y-4 text-slate-200 leading-relaxed">
+    <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>In the Griffith plate under dead weight, the slope of \(G\) is \(G/a\). If \(R\) climbs at a constant rate \(\beta\), what relation between \(\beta\), \(\sigma\) and \(a\) signals the onset of instability?</span></li>
+    <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>A large concrete beam can snap back while a small one does not. Using the two sides of the stability inequality, where does the difference come from?</span></li>
+    <li class="flex gap-3"><i class="fa-solid fa-circle-question text-amber-400 mt-1"></i><span>All of this rests on \(G\) and \(K\), which assume the plastic zone is small. What replaces them when it is not?</span></li>
+  </ul>
+  <p class="text-slate-300 text-sm mt-6">The J-integral and crack-tip opening displacement extend this logic beyond linear elasticity. That is the next post.</p>
+</div>
+
+<div class="border-t border-slate-200 pt-6 mt-10 flex flex-wrap justify-between gap-4 text-sm">
+  <a href="blog-crack-stability.html" class="text-amber-700 font-semibold hover:text-amber-800"><i class="fa-solid fa-arrow-left mr-2"></i>Part 2: Constant load vs fixed grips</a>
+  <a href="blog.html" class="text-amber-700 font-semibold hover:text-amber-800">All posts<i class="fa-solid fa-arrow-right ml-2"></i></a>
+</div>
+</article>
+</main>
+<footer class="bg-[#0f172a] text-slate-500 text-center py-6 text-xs"><p>&copy; <span id="year"></span> Vivek Vishwakarma. Built with Tailwind CSS. Hosted on GitHub Pages.</p></footer>
+<script>
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const mb=document.getElementById('menu-btn'),mm=document.getElementById('mobile-menu');
+  mb.addEventListener('click',()=>mm.classList.toggle('hidden'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('is-visible')}),{threshold:.05});
+  document.querySelectorAll('.fade-in-section').forEach(el=>io.observe(el));
+</script>
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;p.appendChild(e);return e}
+function path(pts){return pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join("")}
+const A0=1,A1=3,N=401;
+const $=id=>document.getElementById(id);
+const ctl={p:$("s-p"),r:$("s-r"),l:$("s-l"),s:$("s-s")};
+function K0(s){return 0.3*Math.pow(1000,(100-s)/100)}
+const g=(a,K)=>a*Math.pow((K+1)/(K+a*a),2);
+function model(){
+  const P0=+ctl.p.value,Rinf=+ctl.r.value,ell=+ctl.l.value,K=K0(+ctl.s.value);
+  const R=a=>1+(Rinf-1)*(1-Math.exp(-(a-1)/ell));
+  const as=[],Pe=[];let im=0;
+  for(let i=0;i<N;i++){const a=A0+(A1-A0)*i/(N-1);as.push(a);Pe.push(Math.sqrt(R(a)/g(a,K)));if(Pe[i]>Pe[im]+1e-12)im=i}
+  const Pc=Pe[im],ac=as[im],edge=im===0?"start":(im===N-1?"end":"mid");
+  let state,astar=null;
+  if(P0<1-1e-9){state="none"}
+  else if(P0<=Pc+1e-9){state="stable";for(let i=0;i<=im;i++){if(Pe[i]>=P0){astar=as[i];break}}if(astar===null)astar=ac}
+  else{state=edge==="end"?"beyond":"unstable"}
+  return {P0,Rinf,ell,K,R,as,Pe,im,Pc,ac,edge,state,astar};
+}
+function panelA(m){
+  const box=$("rc-a");box.innerHTML="";
+  const s=el(box,"svg",{viewBox:"0 0 520 380",width:"100%"});
+  const L=58,Rr=500,T=18,B=320,ymax=5;
+  const X=a=>L+(a-A0)/(A1-A0)*(Rr-L),Y=v=>B-v/ymax*(B-T);
+  el(s,"line",{x1:L,y1:B,x2:Rr,y2:B,stroke:"#999"});el(s,"line",{x1:L,y1:B,x2:L,y2:T,stroke:"#999"});
+  [1,1.5,2,2.5,3].forEach(v=>{el(s,"line",{x1:X(v),x2:X(v),y1:B,y2:B+5,stroke:"#999"});el(s,"text",{x:X(v),y:B+20,"font-size":12,fill:"#555","text-anchor":"middle"},v)});
+  [0,1,2,3,4,5].forEach(v=>{el(s,"line",{x1:L-5,x2:L,y1:Y(v),y2:Y(v),stroke:"#999"});el(s,"text",{x:L-9,y:Y(v)+4,"font-size":12,fill:"#555","text-anchor":"end"},v)});
+  el(s,"text",{x:(L+Rr)/2,y:B+44,"font-size":13,fill:"#444","text-anchor":"middle"},"crack length  a / a\u2080  \u2192");
+  el(s,"text",{x:16,y:(T+B)/2,"font-size":13,fill:"#444",transform:`rotate(-90 16 ${(T+B)/2})`,"text-anchor":"middle"},"G, R  (units of R\u2080)");
+  const curve=(f,col,w,dash)=>{const p=[];for(let i=0;i<N;i++){const a=m.as[i],v=f(a);if(v<=ymax*1.04)p.push([X(a),Y(Math.min(v,ymax*1.04))])}if(p.length>1)el(s,"path",{d:path(p),fill:"none",stroke:col,"stroke-width":w,"stroke-dasharray":dash||"","stroke-linecap":"round"})};
+  curve(a=>m.Pc*m.Pc*g(a,m.K),"#94a3b8",2.2,"6 5");
+  curve(a=>m.P0*m.P0*g(a,m.K),m.state==="unstable"||m.state==="beyond"?"#dc2626":"#0d9488",3.6);
+  curve(m.R,"#0f172a",4.6);
+  el(s,"circle",{cx:X(1),cy:Y(1),r:5.5,fill:"#0f172a"});
+  el(s,"text",{x:X(1)+8,y:Y(1)+16,"font-size":11.5,fill:"#0f172a"},"initiation");
+  el(s,"circle",{cx:X(m.ac),cy:Y(m.Pc*m.Pc*g(m.ac,m.K)),r:7,fill:"none",stroke:"#7c3aed","stroke-width":2.6});
+  el(s,"text",{x:Math.min(X(m.ac)+10,Rr-92),y:Math.max(Y(m.Pc*m.Pc*g(m.ac,m.K))-12,T+12),"font-size":12,fill:"#7c3aed","font-weight":700},m.edge==="mid"?"tangency":(m.edge==="start"?"tangent at start":"no tangency"));
+  if(m.astar!==null){const v=m.R(m.astar);el(s,"circle",{cx:X(m.astar),cy:Y(v),r:6.5,fill:"#0d9488"});}
+  el(s,"text",{x:L+8,y:Y(Math.min(m.R(A1),ymax))-8,"font-size":12,fill:"#0f172a","font-weight":700},"R(a)");
+  const y1=m.P0*m.P0*g(1.9,m.K);
+  el(s,"text",{x:Rr-6,y:T+14,"font-size":11.5,fill:m.state==="unstable"||m.state==="beyond"?"#dc2626":"#0d9488","font-weight":700,"text-anchor":"end"},"G at applied load");
+  el(s,"text",{x:Rr-6,y:T+30,"font-size":11.5,fill:"#64748b","text-anchor":"end"},"G at critical load");
+}
+function panelB(m){
+  const box=$("rc-b");box.innerHTML="";
+  const s=el(box,"svg",{viewBox:"0 0 520 380",width:"100%"});
+  const L=58,Rr=500,T=18,B=320;
+  let ymax=Math.max(1.5,Math.ceil(Math.max(m.Pc,m.P0)*10+1)/10*1.04);
+  const X=a=>L+(a-A0)/(A1-A0)*(Rr-L),Y=v=>B-v/ymax*(B-T);
+  el(s,"line",{x1:L,y1:B,x2:Rr,y2:B,stroke:"#999"});el(s,"line",{x1:L,y1:B,x2:L,y2:T,stroke:"#999"});
+  [1,1.5,2,2.5,3].forEach(v=>{el(s,"line",{x1:X(v),x2:X(v),y1:B,y2:B+5,stroke:"#999"});el(s,"text",{x:X(v),y:B+20,"font-size":12,fill:"#555","text-anchor":"middle"},v)});
+  const step=ymax>3?1:0.5;for(let v=0;v<=ymax;v+=step){el(s,"line",{x1:L-5,x2:L,y1:Y(v),y2:Y(v),stroke:"#999"});el(s,"text",{x:L-9,y:Y(v)+4,"font-size":12,fill:"#555","text-anchor":"end"},v)}
+  el(s,"text",{x:(L+Rr)/2,y:B+44,"font-size":13,fill:"#444","text-anchor":"middle"},"crack length  a / a\u2080  \u2192");
+  el(s,"text",{x:16,y:(T+B)/2,"font-size":13,fill:"#444",transform:`rotate(-90 16 ${(T+B)/2})`,"text-anchor":"middle"},"load for equilibrium  P / P\u2080,init");
+  const pts=m.as.map((a,i)=>[X(a),Y(m.Pe[i])]);
+  if(m.im>0)el(s,"path",{d:path(pts.slice(0,m.im+1)),fill:"none",stroke:"#0d9488","stroke-width":4.4,"stroke-linecap":"round"});
+  if(m.im<N-1)el(s,"path",{d:path(pts.slice(m.im)),fill:"none",stroke:"#dc2626","stroke-width":4.4,"stroke-linecap":"round"});
+  el(s,"line",{x1:L,x2:Rr,y1:Y(m.P0),y2:Y(m.P0),stroke:"#b45309","stroke-width":1.8,"stroke-dasharray":"6 5"});
+  el(s,"text",{x:Rr-4,y:Y(m.P0)-6,"font-size":12,fill:"#b45309","font-weight":700,"text-anchor":"end"},"applied load");
+  el(s,"circle",{cx:X(m.ac),cy:Y(m.Pc),r:7,fill:"none",stroke:"#7c3aed","stroke-width":2.6});
+  el(s,"text",{x:Math.min(X(m.ac)+10,Rr-70),y:Y(m.Pc)-12,"font-size":12,fill:"#7c3aed","font-weight":700},"peak = critical load");
+  if(m.astar!==null)el(s,"circle",{cx:X(m.astar),cy:Y(m.P0),r:6.5,fill:"#0d9488"});
+  const leg=(x,y,c,t)=>{el(s,"line",{x1:x,x2:x+22,y1:y,y2:y,stroke:c,"stroke-width":4});el(s,"text",{x:x+28,y:y+4,"font-size":11.5,fill:"#444"},t)};
+  leg(L+14,B-34,"#0d9488","stable branch");leg(L+14,B-16,"#dc2626","unstable branch");
+}
+function status(m){
+  const b=$("rc-status");let cls,txt;
+  if(m.state==="none"){cls="bg-slate-200 text-slate-800";txt="No growth: G is below R at the initial crack. Raise the load to 1.00 or more."}
+  else if(m.state==="stable"){cls="bg-teal-100 text-teal-900";txt=`Stable growth: the crack extends from 1.00 to ${m.astar.toFixed(2)} and then stops. Raise the load to continue.`}
+  else if(m.state==="beyond"){cls="bg-teal-100 text-teal-900";txt="Stable throughout the plotted range: no tangency occurs before a / a\u2080 = 3."}
+  else{cls="bg-red-100 text-red-900";txt=m.edge==="start"?"Unstable: G is already rising faster than R at initiation, so the crack runs as soon as it starts.":`Unstable: the load exceeds the critical value, so G stays above R after the tangency point and the crack runs.`}
+  b.className="rounded-xl px-4 py-3 text-sm font-semibold mb-4 "+cls;b.textContent=txt;
+}
+function nums(m){
+  let t=`Critical load P_crit = ${m.Pc.toFixed(2)} (initiation = 1.00)`;
+  if(m.edge==="mid")t+=`, reached at a / a\u2080 = ${m.ac.toFixed(2)}, so stable extension before failure = ${(m.ac-1).toFixed(2)} a\u2080`;
+  else if(m.edge==="start")t+=", reached at initiation, so there is no stable extension";
+  else t+=", beyond the plotted range";
+  if(m.astar!==null){const h=0.004,a=m.astar,dG=m.P0*m.P0*(g(a+h,m.K)-g(a-h,m.K))/(2*h),dR=(m.R(a+h)-m.R(a-h))/(2*h);t+=`. At the arrest point, dG/da = ${dG.toFixed(2)} and dR/da = ${dR.toFixed(2)}.`}
+  else t+=".";
+  t+=` Total compliance outside the crack K\u2080 = ${m.K<10?m.K.toFixed(2):m.K.toFixed(0)} (in units of the crack-length compliance).`;
+  $("rc-nums").textContent=t;
+}
+function labels(){
+  $("v-p").textContent="= "+(+ctl.p.value).toFixed(2);
+  $("v-r").textContent="= "+(+ctl.r.value).toFixed(2);
+  $("v-l").textContent="= "+(+ctl.l.value).toFixed(2);
+  const s=+ctl.s.value;$("v-s").textContent=s<=5?"= dead weight":(s>=95?"= rigid grips":"= soft machine, "+s+"% stiff");
+}
+function update(){const m=model();labels();panelA(m);panelB(m);status(m);nums(m)}
+const presets=[
+ ["Flat R, dead weight",{p:1.1,r:1,l:0.6,s:0}],
+ ["Flat R, rigid grips",{p:1.3,r:1,l:0.6,s:100}],
+ ["Rising R, dead weight",{p:1.12,r:2.8,l:0.6,s:0}],
+ ["Rising R, past critical",{p:1.25,r:2.8,l:0.6,s:0}],
+ ["Rising R, soft machine",{p:1.15,r:2.8,l:0.6,s:35}],
+ ["R plateaus quickly",{p:1.2,r:2.8,l:0.12,s:0}]
+];
+presets.forEach(([n,v])=>{const b=document.createElement("button");b.type="button";b.className="btn-p";b.textContent=n;b.addEventListener("click",()=>{ctl.p.value=v.p;ctl.r.value=v.r;ctl.l.value=v.l;ctl.s.value=v.s;update()});$("rc-presets").appendChild(b)});
+Object.values(ctl).forEach(c=>c.addEventListener("input",update));
+update();
+
+const Z=$("fig-zone");
+if(Z){const s=el(Z,"svg",{viewBox:"0 0 760 360",width:"100%"});
+ el(s,"rect",{x:20,y:30,width:360,height:290,rx:10,fill:"#f1f5f9",stroke:"#cbd5e1"});
+ const tx=250,ty=175;
+ el(s,"path",{d:`M20 ${ty-9}L${tx-60} ${ty-5}L${tx} ${ty}L${tx-60} ${ty+5}L20 ${ty+9}Z`,fill:"#fff",stroke:"#0f172a","stroke-width":2.4});
+ el(s,"ellipse",{cx:tx+38,cy:ty,rx:78,ry:52,fill:"rgba(220,38,38,0.08)",stroke:"#dc2626","stroke-width":1.6,"stroke-dasharray":"6 5"});
+ [[tx+14,ty-16,28],[tx+30,ty+18,-24],[tx+52,ty-24,40],[tx+60,ty+6,-12],[tx+82,ty-8,22],[tx+40,ty-4,6],[tx+98,ty+16,-30]].forEach(([x,y,r])=>{const rad=r*Math.PI/180,d=9;el(s,"line",{x1:x-d*Math.cos(rad),y1:y-d*Math.sin(rad),x2:x+d*Math.cos(rad),y2:y+d*Math.sin(rad),stroke:"#dc2626","stroke-width":2})});
+ [[tx-18,0],[tx-38,0],[tx-58,0]].forEach(([x])=>{el(s,"line",{x1:x,y1:ty-3,x2:x,y2:ty+3,stroke:"#0f766e","stroke-width":3});el(s,"circle",{cx:x,cy:ty,r:3.8,fill:"#0f766e"})});
+ el(s,"circle",{cx:tx-40,cy:ty-18,r:12,fill:"#cbd5e1",stroke:"#64748b"});el(s,"circle",{cx:tx-78,cy:ty+20,r:10,fill:"#cbd5e1",stroke:"#64748b"});el(s,"circle",{cx:tx+70,cy:ty+44,r:12,fill:"#cbd5e1",stroke:"#64748b"});el(s,"circle",{cx:tx+120,cy:ty-40,r:9,fill:"#cbd5e1",stroke:"#64748b"});
+ el(s,"text",{x:tx+40,y:ty-68,"font-size":13.5,fill:"#dc2626","font-weight":700,"text-anchor":"middle"},"process zone");
+ el(s,"text",{x:tx+40,y:ty-52,"font-size":12,fill:"#dc2626","text-anchor":"middle"},"microcracking");
+ el(s,"text",{x:tx-38,y:ty+54,"font-size":12.5,fill:"#0f766e","font-weight":700,"text-anchor":"middle"},"bridging");
+ el(s,"text",{x:100,y:ty-24,"font-size":12.5,fill:"#0f172a","font-weight":700},"crack");
+ el(s,"circle",{cx:tx,cy:ty,r:4,fill:"#0f172a"});el(s,"text",{x:tx+8,y:ty+22,"font-size":11.5,fill:"#0f172a"},"tip");
+ const ox=450,oy=300,w=290,h=240;
+ el(s,"line",{x1:ox,y1:oy,x2:ox+w,y2:oy,stroke:"#999"});el(s,"line",{x1:ox,y1:oy,x2:ox,y2:oy-h,stroke:"#999"});
+ el(s,"text",{x:ox+w/2,y:oy+36,"font-size":13,fill:"#444","text-anchor":"middle"},"crack extension \u0394a  \u2192");
+ el(s,"text",{x:ox-30,y:oy-h/2,"font-size":13,fill:"#444",transform:`rotate(-90 ${ox-30} ${oy-h/2})`,"text-anchor":"middle"},"resistance R");
+ const pts=[];for(let i=0;i<=80;i++){const t=i/80;pts.push([ox+t*w,oy-(0.18+0.72*(1-Math.exp(-t*4.2)))*h])}
+ el(s,"path",{d:path(pts),fill:"none",stroke:"#0f172a","stroke-width":4.6,"stroke-linecap":"round"});
+ const px=ox+0.5*w;el(s,"line",{x1:px,x2:px,y1:oy,y2:oy-h,stroke:"#7c3aed","stroke-dasharray":"5 5","stroke-width":1.6});
+ el(s,"text",{x:ox+0.17*w,y:oy-0.34*h,"font-size":12.5,fill:"#dc2626","font-weight":700,"text-anchor":"middle"},"zone developing");
+ el(s,"text",{x:ox+0.77*w,y:oy-0.98*h,"font-size":12.5,fill:"#0f766e","font-weight":700,"text-anchor":"middle"},"zone fully formed: plateau");
+ el(s,"text",{x:px+6,y:oy-8,"font-size":11.5,fill:"#7c3aed"},"zone complete");
+ el(s,"circle",{cx:ox,cy:oy-0.18*h,r:5.5,fill:"#0f172a"});el(s,"text",{x:ox+9,y:oy-0.18*h+16,"font-size":11.5,fill:"#0f172a"},"R\u2080 (initiation)");}
+})();
+</script>
+</body>
+</html>
